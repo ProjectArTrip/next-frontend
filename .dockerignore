@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.gitignore
+.env*.local
+README.md
+.vscode
+.idea
+*.log
+Dockerfile
+.dockerignore
+.claude
+docs

@@ -1,0 +1,7 @@
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+  shamefullyHoist: true
+  ignoredBuiltDependencies:
+    - sharp
+    - unrs-resolver

@@ -1,0 +1,15 @@
+services:
+    frontend:
+        container_name: artrip-frontend-staging
+        build:
+            context: .
+            dockerfile: Dockerfile
+            target: staging-stage
+            args:
+                - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}
+        image: artrip-frontend:staging
+        ports:
+            - "${FRONT_PORT}:${FRONT_PORT}"
+        env_file:
+            - ./.env
+        restart: unless-stopped

@@ -1,0 +1,106 @@
+/* src/app/globals.css */
+@import "pretendard/dist/web/static/pretendard.css";
+@import "tailwindcss";
+
+/* ── Primary ─────────────────────────────── */
+@theme {
+  --color-primary-100: #DBD5FC;
+  --color-primary-200: #AA97FF;
+  --color-primary-300: #8063FF;
+
+  /* ── Sub ─────────────────────────────────── */
+  --color-sub-lime: #B3FF3B;
+  --color-sub-red: #F95353;
+  --color-sub-pink: #FDE7E7;
+  --color-sub-light-gray: #F5F6FA;
+  --color-button-dark: #343434;
+  --color-point-brown: #634B4B;
+  --color-point-brown-light: #977272;
+  /* ── Gray ────────────────────────────────── */
+  --color-gray-0: #FFFFFF;
+  --color-gray-50: #EBEBEB;
+  --color-gray-100: #DBDBDB;
+  --color-gray-900: #111111;
+
+  /* ── Text (semantic) ─────────────────────── */
+  --color-text-primary: #111111;
+  --color-text-secondary: #686868;
+  --color-text-tertiary: #A5A5AF;
+  --color-text-white: #FFFFFF;
+  --color-text-point: #8063FF;
+  --shadow-s: 0 2px 4px 0 #1111110A;
+
+  /* ── Radius ──────────────────────────────── */
+  --radius-button: 10px;
+
+  /* ── Typography ──────────────────────────── */
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  /* HEAD */
+  --text-headline: 20px;
+  --text-headline--line-height: 28px;
+  --text-headline--letter-spacing: -0.02em;
+
+  /* TITLE */
+  --text-title-01-bold: 18px;
+  --text-title-01-bold--line-height: 20px;
+  --text-title-01-bold--letter-spacing: -0.02em;
+  --text-title-01-bold--font-weight: 700;
+
+  --text-title-01-light: 18px;
+  --text-title-01-light--line-height: 20px;
+  --text-title-01-light--letter-spacing: -0.02em;
+  --text-title-01-light--font-weight: 300;
+
+  --text-title-02-bold: 16px;
+  --text-title-02-bold--line-height: 18px;
+  --text-title-02-bold--letter-spacing: -0.02em;
+  --text-title-02-bold--font-weight: 700;
+
+  --text-title-02-light: 16px;
+  --text-title-02-light--line-height: 18px;
+  --text-title-02-light--letter-spacing: -0.02em;
+  --text-title-02-light--font-weight: 300;
+
+  /* BODY */
+  --text-body-01-bold: 14px;
+  --text-body-01-bold--line-height: 16px;
+  --text-body-01-bold--letter-spacing: -0.02em;
+  --text-body-01-bold--font-weight: 700;
+
+  --text-body-01-regular: 14px;
+  --text-body-01-regular--line-height: 20px;
+  --text-body-01-regular--letter-spacing: -0.02em;
+  --text-body-01-regular--font-weight: 400;
+
+  --text-body-01-light: 14px;
+  --text-body-01-light--line-height: 16px;
+  --text-body-01-light--letter-spacing: -0.02em;
+  --text-body-01-light--font-weight: 300;
+
+  --text-body-02-bold: 12px;
+  --text-body-02-bold--font-weight: 700;
+
+  --text-body-02-regular: 12px;
+  --text-body-02-regular--font-weight: 400;
+
+  --text-body-02-light: 12px;
+  --text-body-02-light--font-weight: 300;
+
+  --text-body-03-regular: 11px;
+  --text-body-03-regular--font-weight: 400;
+}
+
+body {
+  background: var(--color-gray-0);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+.html-content p {
+  margin-bottom: 0.5em;
+}
+
+.html-content p:last-child {
+  margin-bottom: 0;
+}

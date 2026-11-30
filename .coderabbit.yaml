@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: ko-KR
+tone_instructions: "근거(공식 문서 URL 또는 path:line)가 있는 지적만 한다. 근거가 없으면 관찰로만 적는다. 수정 제안은 최소 변경 코드로 준다."
+
+reviews:
+  profile: assertive
+  high_level_summary: true
+  high_level_summary_instructions: |
+    아래 순서와 제목으로 한국어 요약을 작성한다.
+
+    ## 범위
+    변경이 지나가는 흐름을 한 줄로 적는다. 예: page → widgets → features(model) → entities(api) → shared/api/client → FastAPI
+
+    ## 발견 (심각도 순)
+    치명(동작 안 함, 보안) > 높음(특정 조건에서 실패) > 중간(유지보수 비용) > 낮음(스타일) 순서.
+    항목마다 한 줄: [심각도] 제목 — path:line — 근거 출처
+    근거(공식 문서 URL 또는 path:line)가 없는 지적은 여기 넣지 않는다.
+    보안 항목은 OWASP Top 10:2025 코드를 붙인다.
+
+    ## 관찰
+    근거를 대지 못했거나 판단이 갈리는 것. 지적이 아니라 확인 요청으로 쓴다.
+
+    ## 필수 7항목 판정표
+    7개 모두 판정한다. 판정값은 양호, 보완 필요, 취약, N/A, 미검증 중 하나. 확인하지 못한 것은 양호로 쓰지 않는다.
+    | # | 항목 | 판정 | 근거(path:line 또는 출처) |
+    | 1 | 네이밍 컨벤션 | | |
+    | 2 | 아키텍처(Feature-Sliced Design, README 폴더 구조 절) | | |
+    | 3 | 유지보수 비용 | | |
+    | 4 | 안티패턴 | | |
+    | 5 | 디자인 패턴 | | |
+    | 6 | 하드코딩(문구는 ko.json, 운영 값은 설정) | | |
+    | 7 | 확장성(변화 증거 없는 추상화는 감점) | | |
+
+    ## 잘된 점
+    한두 줄.
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - "!pnpm-lock.yaml"
+    - "!.next/**"
+    - "!docs/reference/**"
+    - "!public/**"
+  path_instructions:
+    - path: "**/*"
+      instructions: |
+        코멘트는 아래 형식으로 쓴다.
+        **[심각도] 제목** (심각도: 치명, 높음, 중간, 낮음)
+        - 위치: path:line
+        - 증상: 어떤 입력, 상황에서 무엇이 잘못되는가
+        - 근거: 공식 문서 URL, 설치된 라이브러리 버전의 동작, 또는 이 저장소의 path:line. 근거가 없으면 지적하지 말고 요약의 관찰로 넘긴다.
+        - 수정: 최소 변경 코드
+        심각도는 고치기 쉬운 순서가 아니라 영향(동작, 보안, 유지보수 비용) 순으로 정한다.
+        스타일만의 지적으로 개수를 채우지 않는다.
+    - path: "src/**"
+      instructions: |
+        Feature-Sliced Design: import 방향은 app → widgets → features → entities → shared 만 허용한다.
+        같은 층의 다른 slice import(예: features/a 가 features/b 를 import)는 지적한다. 조합은 widgets 에서 한다.
+        any, as any, @ts-ignore 는 지적한다.
+    - path: "src/**/*.tsx"
+      instructions: |
+        사용자에게 보이는 문구를 컴포넌트에 직접 쓰면 지적한다. next-intl 의 useTranslations/getTranslations 와 src/shared/i18n/messages/ko.json 을 써야 한다.
+        사용자가 입력한 URL 을 href 에 넣을 때 src/shared/lib/safe-url.ts 의 toSafeHttpUrl 을 거치지 않으면 지적한다.
+        useSearchParams 를 쓰는 클라이언트 트리가 page 에서 Suspense 로 감싸져 있는지 본다.
+    - path: "src/entities/**/api/**"
+      instructions: |
+        HTTP 는 src/shared/api/client.ts 의 apiClient 만 쓴다. fetch 직접 호출이나 axios 는 지적한다.
+        endpoint 문자열은 같은 slice 의 endpoints.ts 상수만 쓴다.
+        GET 응답은 zod 스키마를 apiClient 에 넘겨 검증한다. 제네릭 타입만으로 응답을 믿으면 지적한다.
+        파일 하나에 API 함수 하나.
+    - path: "src/features/**/model/**"
+      instructions: |
+        서버 데이터는 React Query 로만 다룬다. useState/useEffect 로 서버 데이터를 관리하면 지적한다.
+        mutation 성공 시 관련 queryKey invalidate 가 있는지 본다.
+        목록 필터, 정렬, 페이지는 URL searchParams 가 기준이고 zod 로 파싱한다.
+    - path: "src/shared/api/client.ts"
+      instructions: |
+        401 재발급(auth/web/reissue)과 로그인 리다이렉트는 이 파일만 담당한다.
+        Content-Type 을 고정하지 않는다(FormData 는 브라우저가 boundary 를 붙인다). timeout 과 AbortSignal 연결이 유지되는지 본다.
+    - path: "src/shared/**"
+      instructions: |
+        shared 는 도메인을 모른다. 전시, 큐레이션 같은 도메인 타입이나 규칙이 들어오면 지적한다.
+  tools:
+    eslint:
+      enabled: true
+    gitleaks:
+      enabled: true
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    # 기본 패턴(CLAUDE.md, AGENTS.md 등)에 덧붙는다. 두 파일은 저장소에 올리지 않으므로 README 가 리뷰 기준이다
+    filePatterns:
+      - "README.md"
+
+chat:
+  auto_reply: true

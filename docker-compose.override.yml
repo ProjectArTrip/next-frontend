@@ -1,0 +1,14 @@
+services:
+  frontend:
+    container_name: artrip-frontend
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args: 
+        - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}
+    image: artrip-frontend:latest
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./.env
+    restart: unless-stopped

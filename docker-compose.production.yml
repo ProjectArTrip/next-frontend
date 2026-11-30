@@ -1,0 +1,30 @@
+services:
+    frontend:
+        container_name: artrip-frontend
+        build:
+            context: .
+            dockerfile: Dockerfile
+            target: production-stage
+            args:
+                - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}
+        image: artrip-frontend:latest
+        expose:
+            - "${FRONT_PORT}"
+        env_file:
+            - ./.env
+        restart: unless-stopped
+
+    nginx:
+        container_name: artrip-nginx
+        image: nginx:1.27-alpine
+        ports:
+            - "80:80"
+            - "443:443"
+        volumes:
+            - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+            - ./nginx/ssl:/etc/nginx/ssl:ro
+        extra_hosts:
+            - "host.docker.internal:host-gateway"
+        depends_on:
+            - frontend
+        restart: unless-stopped
