@@ -42,13 +42,10 @@ yarn-error.log*
 next-env.d.ts
 
 AGENTS.md
-CLAUDE.md
 /.claude/
-.claude/
 .idea
 /docs/
 docs/
 .cursorrules
-
 *.pem
 firebase-messaging-sw.js
