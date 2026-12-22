@@ -1,9 +1,10 @@
 "use client";
 
+import type { ReactNode } from "react";
 import type { ColumnDef, RowData } from "@tanstack/react-table";
+import type { useTranslations } from "next-intl";
 import type { ExhibitListItem, ExhibitStatus, ExhibitSortField } from "@/entities/exhibit/model/types";
-import { EXHIBIT_STATUS_META } from "@/features/exhibit-list/lib/exhibit-status-meta";
-import { ExhibitActionsCell } from "@/features/exhibit-list/ui/exhibit-actions-cell";
+import { EXHIBIT_STATUS_CLASS } from "@/features/exhibit-list/lib/exhibit-status-meta";
 
 type Align = "left" | "center" | "right";
 
@@ -15,9 +16,13 @@ declare module "@tanstack/react-table" {
     }
 }
 
-export function createExhibitColumns(
-    onTitleClick: (id: number) => void,
-): ColumnDef<ExhibitListItem>[] {
+interface ExhibitColumnsOptions {
+    t: ReturnType<typeof useTranslations<"exhibit.list">>;
+    onTitleClick: (id: number) => void;
+    renderActions: (exhibit: ExhibitListItem) => ReactNode;
+}
+
+export function createExhibitColumns({ t, onTitleClick, renderActions }: ExhibitColumnsOptions): ColumnDef<ExhibitListItem>[] {
     return [
         {
             id: "select",
@@ -46,7 +51,7 @@ export function createExhibitColumns(
         },
         {
             accessorKey: "title",
-            header: "전시 제목",
+            header: t("columns.title"),
             size: 280,
             meta: { align: "left", sortField: "title" },
             cell: ({ row }) => (
@@ -61,20 +66,20 @@ export function createExhibitColumns(
         },
         {
             accessorKey: "exhibitPeriod",
-            header: "기간",
+            header: t("columns.period"),
             size: 180,
             meta: { sortField: "startDate" },
         },
         {
             id: "region",
-            header: "국가/지역",
+            header: t("columns.region"),
             size: 110,
             accessorFn: (row) =>
                 [row.country, row.region].filter(Boolean).join(" / ") || "-",
         },
         {
             accessorKey: "genres",
-            header: "장르",
+            header: t("columns.genres"),
             size: 160,
             cell: ({ getValue }) => {
                 const genres = getValue<string[]>();
@@ -83,28 +88,28 @@ export function createExhibitColumns(
         },
         {
             accessorKey: "hallName",
-            header: "전시관",
+            header: t("columns.hall"),
             size: 140,
             cell: ({ getValue }) => getValue<string>() || "-",
         },
         {
             accessorKey: "status",
-            header: "상태",
+            header: t("columns.status"),
             size: 110,
             cell: ({ getValue }) => {
-                const meta = EXHIBIT_STATUS_META[getValue<ExhibitStatus>()];
+                const status = getValue<ExhibitStatus>();
                 return (
-                    <span className={`inline-flex rounded-full px-3 py-1 text-body-02-bold ${meta.className}`}>
-                        {meta.label}
+                    <span className={`inline-flex rounded-full px-3 py-1 text-body-02-bold ${EXHIBIT_STATUS_CLASS[status]}`}>
+                        {t(`status.${status}`)}
                     </span>
                 );
             },
         },
         {
             id: "action",
-            header: "관리",
+            header: t("columns.actions"),
             size: 150,
-            cell: ({ row }) => <ExhibitActionsCell exhibit={row.original} />,
+            cell: ({ row }) => renderActions(row.original),
         },
     ];
 }

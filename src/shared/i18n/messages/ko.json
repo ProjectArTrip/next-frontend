@@ -1,4 +1,32 @@
 {
+    "common": {
+        "loading": "불러오는 중...",
+        "confirm": "확인",
+        "cancel": "취소",
+        "close": "닫기",
+        "reset": "초기화",
+        "edit": "수정",
+        "delete": "삭제",
+        "deleting": "삭제 중...",
+        "register": "등록",
+        "registering": "등록 중...",
+        "processing": "처리 중...",
+        "errorMessage": "에러: {message}",
+        "unknownError": "알 수 없는 오류",
+        "loadFailed": "불러오기 실패",
+        "totalCount": "총 {count}건",
+        "deleteSelected": "선택 삭제 ({count})",
+        "allStatuses": "전체 상태",
+        "searchPlaceholder": "검색어를 입력하세요.",
+        "pageSize": "{size}개씩 보기",
+        "pageSizeAll": "전체 보기",
+        "previousPage": "이전",
+        "nextPage": "다음",
+        "pageNumber": "{page}페이지",
+        "selectPeriod": "기간 선택",
+        "selectPlaceholder": "선택하세요",
+        "allSelected": "모두 선택됨"
+    },
     "nav": {
         "exhibits": "전시 관리",
         "curations": "큐레이션 관리",
@@ -33,7 +61,6 @@
         "list": {
             "statusFilter": "처리 상태",
             "allStatuses": "전체",
-            "loading": "불러오는 중...",
             "loadFailed": "목록을 불러오지 못했습니다.",
             "empty": "신청 내역이 없습니다.",
             "loadMore": "더 보기",
@@ -74,7 +101,6 @@
         "clearAll": "전체 삭제",
         "submit": "확인",
         "submitting": "등록 중...",
-        "analyzing": "엑셀 파일을 분석하는 중...",
         "previewFailed": "미리보기를 불러오지 못했습니다.",
         "submitFailed": "등록하지 못했습니다. 잠시 후 다시 시도해 주세요.",
         "parsedCount": "총 {count}건을 읽었습니다.",
@@ -101,13 +127,22 @@
         },
         "openData": {
             "title": "공공 데이터 전시 가져오기",
-            "loading": "공공 데이터를 불러오는 중...",
-            "range": "원본 전체 {total}건 중 {from}~{to}행",
-            "empty": "이 페이지에 가져올 전시가 없습니다.",
-            "prev": "이전",
-            "next": "다음",
-            "submit": "이 페이지 등록",
-            "imported": "{created}건을 등록했습니다. 중복 {skipped}건은 건너뛰었습니다."
+            "fetching": "가져오는 중 {percent}%",
+            "progress": "전체 {total}건 중 {checked}건을 확인했습니다.",
+            "loaded": "새로 등록할 전시 {count}건을 불러왔습니다.",
+            "duplicatesExcluded": "이미 등록된 {count}건은 제외했습니다.",
+            "empty": "새로 가져올 전시가 없습니다.",
+            "retry": "다시 시도",
+            "submit": "전체 등록"
+        },
+        "result": {
+            "title": "등록 결과",
+            "description": "총 {total}건을 처리했습니다.",
+            "created": "새로 등록",
+            "skipped": "중복으로 건너뜀",
+            "excluded": "오류가 있는 {count}건은 등록하지 않고 표에 남겨 두었습니다.",
+            "count": "{count}건",
+            "confirm": "확인"
         },
         "columns": {
             "title": "제목",
@@ -129,16 +164,330 @@
             "address": "주소"
         }
     },
+    "page": {
+        "root": {
+            "title": "ARTTRIP Admin",
+            "description": "ARTTRIP 관리자 페이지"
+        },
+        "login": {
+            "title": "관리자 로그인 - ArtTrip"
+        },
+        "exhibits": {
+            "title": "전시 관리",
+            "description": "ARTTRIP 관리자 페이지 - 전시 관리",
+            "heading": "전시 목록"
+        },
+        "exhibitCreate": {
+            "title": "전시 등록",
+            "description": "ARTTRIP 관리자 페이지 - 전시 단건 등록"
+        },
+        "exhibitImport": {
+            "title": "전시 등록",
+            "description": "ARTTRIP 관리자 페이지 - 전시 CSV 일괄 등록"
+        },
+        "exhibitOpenData": {
+            "title": "공공 데이터 전시 가져오기",
+            "description": "ARTTRIP 관리자 페이지 - 공공 데이터 전시 가져오기"
+        },
+        "exhibitDetail": {
+            "title": "전시 상세",
+            "description": "ARTTRIP 관리자 페이지 - 전시 상세"
+        },
+        "exhibitEdit": {
+            "title": "전시 수정",
+            "description": "ARTTRIP 관리자 페이지 - 전시 정보 수정"
+        },
+        "curations": {
+            "title": "큐레이션 관리",
+            "description": "ARTTRIP 관리자 페이지 - 큐레이션 관리"
+        },
+        "curationCreate": {
+            "title": "큐레이션 등록",
+            "description": "ARTTRIP 관리자 페이지 - 큐레이션 등록"
+        },
+        "curationEdit": {
+            "title": "큐레이션 수정",
+            "description": "ARTTRIP 관리자 페이지 - 큐레이션 수정"
+        },
+        "reviews": {
+            "title": "전시 리뷰 관리",
+            "description": "ARTTRIP 관리자 페이지 - 전시 리뷰 관리"
+        },
+        "notices": {
+            "title": "공지사항",
+            "description": "ARTTRIP 관리자 페이지 - 공지사항"
+        },
+        "exhibitReports": {
+            "title": "전시 제안 요청 관리",
+            "description": "ARTTRIP 관리자 페이지 - 전시 제안 요청 관리"
+        }
+    },
+    "exhibit": {
+        "status": {
+            "UPCOMING": "전시 예정",
+            "ONGOING": "진행 중",
+            "ENDING_SOON": "마감 임박",
+            "FINISHED": "전시 종료"
+        },
+        "sections": {
+            "basic": "기본 정보",
+            "schedule": "일정",
+            "scheduleAndStatus": "일정 및 상태",
+            "location": "장소",
+            "media": "미디어",
+            "operation": "운영 정보",
+            "category": "분류"
+        },
+        "fields": {
+            "title": "제목",
+            "description": "설명",
+            "status": "상태",
+            "startDate": "시작일",
+            "endDate": "종료일",
+            "hallName": "전시관명",
+            "isDomestic": "국내 여부",
+            "country": "국가",
+            "region": "지역",
+            "address": "주소",
+            "latitude": "위도",
+            "longitude": "경도",
+            "phone": "전화번호",
+            "openingHours": "영업시간",
+            "posterUrl": "포스터 URL",
+            "ticketUrl": "예약 링크",
+            "genres": "장르",
+            "styles": "스타일"
+        },
+        "list": {
+            "status": {
+                "UPCOMING": "전시 예정",
+                "ONGOING": "전시 중",
+                "ENDING_SOON": "마감 임박",
+                "FINISHED": "전시 종료"
+            },
+            "columns": {
+                "title": "전시 제목",
+                "period": "기간",
+                "region": "국가/지역",
+                "genres": "장르",
+                "hall": "전시관",
+                "status": "상태",
+                "actions": "관리"
+            },
+            "openData": "공공 데이터 가져오기",
+            "xlsxUpload": "엑셀 일괄 업로드",
+            "create": "전시 등록",
+            "empty": "등록된 전시가 없습니다.",
+            "emptyFiltered": "해당 조건에 일치하는 전시가 없습니다."
+        },
+        "filter": {
+            "status": {
+                "UPCOMING": "예정",
+                "ONGOING": "진행 중",
+                "ENDING_SOON": "마감 임박",
+                "FINISHED": "종료"
+            },
+            "statusPlaceholder": "전시 상태",
+            "country": "국가",
+            "region": "지역",
+            "genre": "장르",
+            "searchHint": "한글/영문 1글자 이상 입력 시 결과가 노출됩니다.",
+            "chips": {
+                "keyword": "검색: {value}",
+                "country": "국가: {value}",
+                "region": "지역: {value}",
+                "startDate": "시작: {value}",
+                "endDate": "종료: {value}"
+            }
+        },
+        "detail": {
+            "title": "전시 상세",
+            "edit": "수정하기",
+            "domestic": "국내",
+            "overseas": "해외",
+            "ticketLink": "예약 링크 바로가기",
+            "imageFailed": "이미지를 불러올 수 없습니다."
+        },
+        "form": {
+            "editTitle": "전시 수정",
+            "startDate": "전시 시작일",
+            "endDate": "전시 종료일",
+            "isDomestic": "국내 전시",
+            "statusPlaceholder": "상태 선택",
+            "countryPlaceholder": "국가 선택",
+            "regionPlaceholder": "지역 선택",
+            "regionInputPlaceholder": "지역 입력",
+            "genresPlaceholder": "장르 선택",
+            "stylesPlaceholder": "스타일 선택",
+            "createOpeningHoursPlaceholder": "월 - 금 10:00 - 19:00 \n토-일 10:00 - 18:00",
+            "editOpeningHoursPlaceholder": "월-급 10:00 - 19:00 \n 토-일 10:00 - 18:00",
+            "posterPreview": "포스터 미리보기",
+            "submitFailed": "처리 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+            "leaveTitle": "작성 중인 내용이 사라집니다",
+            "leaveDescription": "저장하지 않고 목록으로 돌아가시겠습니까?",
+            "leaveConfirm": "나가기"
+        },
+        "delete": {
+            "title": "전시를 삭제하시겠습니까?",
+            "description": "“{title}” 전시가 목록에서 즉시 제거됩니다. 이 작업은 다시 되돌릴 수 없습니다.",
+            "bulkDescription": "선택한 {count}개의 전시가 목록에서 즉시 제거됩니다. 이 작업은 다시 되돌릴 수 없습니다.",
+            "editDescription": "\"{title}\" 전시가 목록에서 제거됩니다."
+        }
+    },
     "curation": {
         "exhibitPicker": {
             "countryPlaceholder": "해외 국가",
             "regionPlaceholder": "국내 지역",
-            "loading": "불러오는 중...",
             "empty": "해당 국가/지역의 전시가 없습니다.",
             "loadFailed": "전시 목록을 불러오지 못했습니다.",
             "selectedCount": "선택된 전시 ({count})",
             "selectedEmpty": "국가/지역을 선택해 전시를 추가하세요."
+        },
+        "list": {
+            "columns": {
+                "title": "큐레이션명",
+                "exhibitCount": "등록 전시 수",
+                "createdAt": "등록일",
+                "period": "노출 기간",
+                "status": "상태",
+                "actions": "관리"
+            },
+            "create": "큐레이션 등록",
+            "empty": "등록된 큐레이션이 없습니다.",
+            "emptyFiltered": "해당 조건에 일치하는 큐레이션이 없습니다.",
+            "bulkDeleteTitle": "선택한 큐레이션을 삭제하시겠습니까?",
+            "bulkDeleteDescription": "선택한 {count}개가 삭제됩니다. 되돌릴 수 없습니다.",
+            "deleteTitle": "큐레이션을 삭제하시겠습니까?",
+            "deleteDescription": "\"{title}\" 큐레이션이 삭제됩니다."
+        },
+        "filter": {
+            "activePlaceholder": "노출 상태",
+            "active": {
+                "on": "노출 ON",
+                "off": "노출 OFF"
+            },
+            "reset": "전체 초기화"
+        },
+        "form": {
+            "active": "노출 상태",
+            "activeOn": "ON (노출)",
+            "activeOff": "OFF (숨김)",
+            "title": "큐레이션명",
+            "titlePlaceholder": "큐레이션 이름",
+            "refreshCycle": "갱신 주기",
+            "refreshCycles": {
+                "MONTHLY": "매월",
+                "BIWEEKLY": "격주"
+            },
+            "sortType": "정렬 기준",
+            "sortTypes": {
+                "NONE": "기본",
+                "LATEST": "최신순",
+                "POPULAR": "인기순",
+                "ENDING_SOON": "마감임박순"
+            },
+            "visibleFrom": "노출 시작일",
+            "visibleTo": "노출 종료일",
+            "exhibits": "전시 추가"
         }
+    },
+    "review": {
+        "status": {
+            "PENDING": "대기",
+            "APPROVED": "승인",
+            "REJECTED": "반려"
+        },
+        "list": {
+            "columns": {
+                "exhibitTitle": "전시명",
+                "content": "리뷰 내용",
+                "nickname": "닉네임",
+                "stampIssued": "스탬프 발급",
+                "visitDate": "방문일",
+                "createdAt": "작성일",
+                "status": "상태",
+                "actions": "관리"
+            },
+            "statusFilter": "리뷰 상태",
+            "searchPlaceholder": "전시명 또는 닉네임 검색",
+            "empty": "등록된 리뷰가 없습니다.",
+            "emptyFiltered": "해당 조건에 일치하는 리뷰가 없습니다."
+        },
+        "stamp": {
+            "issued": "발급",
+            "notIssued": "미발급"
+        },
+        "detail": {
+            "title": "리뷰 상세",
+            "loadFailed": "불러오기 실패: {message}",
+            "nickname": "작성자",
+            "visitDate": "방문일",
+            "createdAt": "작성일",
+            "stampIssued": "스탬프 발급",
+            "status": "상태",
+            "rejectionReason": "반려 사유: {reason}",
+            "imageAlt": "리뷰 이미지",
+            "noImages": "첨부된 이미지가 없습니다."
+        },
+        "actions": {
+            "approve": "승인",
+            "reject": "반려",
+            "deleteTitle": "리뷰를 삭제하시겠습니까?",
+            "deleteDescription": "삭제된 리뷰는 복구할 수 없으며 작성자에게 리뷰 삭제 알림이 발송됩니다."
+        },
+        "reject": {
+            "title": "리뷰를 반려하시겠습니까?",
+            "description": "반려 사유를 입력해 주세요.",
+            "reasons": {
+                "abusive": "욕설/부적절한 표현",
+                "spam": "스팸/광고성 내용",
+                "irrelevant": "주제와 무관한 내용",
+                "etc": "기타"
+            },
+            "placeholder": "반려 사유를 입력하세요."
+        }
+    },
+    "notice": {
+        "list": {
+            "columns": {
+                "title": "제목",
+                "createdAt": "등록일",
+                "actions": "관리"
+            },
+            "create": "공지 작성",
+            "edit": "공지 수정",
+            "empty": "등록된 공지가 없습니다."
+        },
+        "form": {
+            "createTitle": "공지 작성",
+            "editTitle": "공지 수정",
+            "title": "제목",
+            "titlePlaceholder": "제목을 입력하세요.",
+            "content": "내용",
+            "contentPlaceholder": "내용을 입력하세요.",
+            "create": "등록하기",
+            "edit": "수정하기",
+            "deleteTitle": "공지를 삭제하시겠습니까?",
+            "deleteDescription": "삭제된 공지는 복구할 수 없습니다."
+        }
+    },
+    "exhibitReport": {
+        "status": {
+            "PENDING": "대기",
+            "REGISTERED": "등록 완료"
+        },
+        "columns": {
+            "title": "제목",
+            "country": "국가",
+            "reporter": "신청자",
+            "createdAt": "신청일",
+            "status": "상태",
+            "actions": "관리"
+        },
+        "empty": "전시 제안 요청이 없습니다."
+    },
+    "notification": {
+        "defaultTitle": "알림"
     },
     "header": {
         "accountMenu": "관리자 계정 메뉴",

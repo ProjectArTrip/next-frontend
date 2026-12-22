@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { LoginScreen } from "@/widgets/admin-login-form/ui/login-screen";
 import { parseSignInError } from "@/features/auth-login/lib/sign-in-error";
 
-export const metadata: Metadata = {
-    title: "관리자 로그인 - ArtTrip",
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations("page.login");
+    return { title: t("title") };
 }
 
 export default async function AdminLoginPage({

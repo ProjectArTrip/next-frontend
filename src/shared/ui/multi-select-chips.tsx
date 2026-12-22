@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 interface MultiSelectsProps {
@@ -14,8 +15,9 @@ export function MultiSelectChips({
     options,
     value,
     onChange,
-    placeholder = "선택하세요",
+    placeholder,
 }: MultiSelectsProps) {
+    const t = useTranslations("common");
     const [open, setOpen] = useState(false);
     const rootRef = useRef<HTMLDivElement>(null);
 
@@ -48,7 +50,7 @@ export function MultiSelectChips({
                     onClick={() => setOpen((prev) => !prev)}
                     className="flex w-full items-center justify-between rounded-md border border-gray-200 bg-white px-3 py-2 text-body-02-regular hover:bg-gray-50"
                 >
-                    <span className="text-text-secondary">{placeholder}</span>
+                    <span className="text-text-secondary">{placeholder ?? t("selectPlaceholder")}</span>
                     <ChevronDown
                         className={`h-4 w-4 text-text-secondary transition-transform ${open ? "rotate-180" : ""}`}
                     />
@@ -70,7 +72,7 @@ export function MultiSelectChips({
                 )}
                 {open && available.length === 0 && (
                     <div className="absolute left-0 top-full z-10 mt-1 w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-body-03-regular text-text-secondary shadow-md">
-                        모두 선택됨
+                        {t("allSelected")}
                     </div>
                 )}
             </div>

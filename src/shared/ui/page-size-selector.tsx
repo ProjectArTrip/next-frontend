@@ -2,6 +2,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 interface PageSizeSelectorProps {
@@ -11,14 +12,14 @@ interface PageSizeSelectorProps {
     formatLabel?: (size: number) => string;
 }
 
-const defaultFormat = (size: number) => `${size}개씩 보기`;
-
 export function PageSizeSelector({
     value,
     options,
     onChange,
-    formatLabel = defaultFormat,
+    formatLabel,
 }: PageSizeSelectorProps) {
+    const t = useTranslations("common");
+    const labelOf = formatLabel ?? ((size: number) => t("pageSize", { size }));
     const [open, setOpen] = useState(false);
     const rootRef = useRef<HTMLDivElement>(null);
 
@@ -38,7 +39,7 @@ export function PageSizeSelector({
                 onClick={() => setOpen((prev) => !prev)}
                 className="flex items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 text-body-02-regular hover:bg-gray-50"
             >
-                <span>{formatLabel(value)}</span>
+                <span>{labelOf(value)}</span>
                 <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} />
             </button>
             {open && (
@@ -50,7 +51,7 @@ export function PageSizeSelector({
                                 onClick={() => { onChange(size); setOpen(false); }}
                                 className={`block w-full whitespace-nowrap px-3 py-2 text-left text-body-02-regular hover:bg-gray-50 ${size === value ? "bg-gray-50 font-medium" : ""}`}
                             >
-                                {formatLabel(size)}
+                                {labelOf(size)}
                             </button>
                         </li>
                     ))}

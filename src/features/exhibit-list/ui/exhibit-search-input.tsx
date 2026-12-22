@@ -1,6 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface ExhibitSearchInputProps {
     value: string;
@@ -9,6 +10,9 @@ interface ExhibitSearchInputProps {
 }
 
 export function ExhibitSearchInput({ value, onChange, onSubmit }: ExhibitSearchInputProps) {
+    const t = useTranslations("exhibit.filter");
+    const tCommon = useTranslations("common");
+
     return (
         <form
             onSubmit={(event) => {
@@ -23,12 +27,12 @@ export function ExhibitSearchInput({ value, onChange, onSubmit }: ExhibitSearchI
                     type="text"
                     value={value}
                     onChange={(event) => onChange(event.target.value)}
-                    placeholder="검색어를 입력하세요."
+                    placeholder={tCommon("searchPlaceholder")}
                     className="w-full rounded-md border border-gray-200 bg-white py-2.5 pl-10 pr-3 text-body-02-regular outline-none focus:border-primary-300"
                 />
             </div>
             <p className="text-body-03-regular text-text-secondary">
-                한글/영문 1글자 이상 입력 시 결과가 노출됩니다.
+                {t("searchHint")}
             </p>
 
         </form>

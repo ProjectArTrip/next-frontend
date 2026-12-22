@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import type { ArtistRequest, ArtistRequestStatus } from "@/entities/artist-request/model/types";
 import { getApiErrorMessage } from "@/shared/api/error-message";
 import { toSafeHttpUrl } from "@/shared/lib/safe-url";
+import { ListSkeleton } from "@/shared/ui/skeleton";
 import { useArtistRequests } from "@/features/artist-request-list/model/use-artist-requests";
 
 const EMPTY = "-";
@@ -22,7 +23,7 @@ export function ArtistRequestList({ status, renderActions }: ArtistRequestListPr
     const { data, isPending, isError, error, hasNextPage, fetchNextPage, isFetchingNextPage } =
         useArtistRequests(status);
 
-    if (isPending) return <p className="text-body-02-regular text-text-secondary">{t("loading")}</p>;
+    if (isPending) return <ListSkeleton />;
     if (isError) {
         return (
             <p className="whitespace-pre-line text-body-02-regular text-red-500">

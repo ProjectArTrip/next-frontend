@@ -1,57 +1,72 @@
 "use client";
 
+import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { DetailSkeleton } from "@/shared/ui/skeleton";
 import type { ReviewDetail } from "@/entities/review/model/types";
-import { REVIEW_STATUS_META } from "@/features/review-list/lib/review-status-meta";
-import { ReviewActionButtons } from "@/features/review-moderation/ui/review-action-buttons";
+import { REVIEW_STATUS_CLASS } from "@/entities/review/lib/review-status-class";
 import { useReviewDetail } from "@/features/review-detail/model/use-review-detail";
 
 interface ReviewDetailModalProps {
     reviewId: number | null;
     open: boolean;
     onClose: () => void;
+    renderActions: (review: ReviewDetail, onDone: () => void) => ReactNode;
 }
 
-export function ReviewDetailModal({ reviewId, open, onClose }: ReviewDetailModalProps) {
+export function ReviewDetailModal({ reviewId, open, onClose, renderActions }: ReviewDetailModalProps) {
     return (
         <Dialog open={open} onOpenChange={(v) => { if (!v) onClose(); }}>
             <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
-                {reviewId !== null && <ModalBody reviewId={reviewId} onClose={onClose} />}
+                {reviewId !== null && <ModalBody reviewId={reviewId} onClose={onClose} renderActions={renderActions} />}
             </DialogContent>
         </Dialog>
     );
 }
 
-function ModalBody({ reviewId, onClose }: { reviewId: number; onClose: () => void }) {
+function ModalBody({
+    reviewId,
+    onClose,
+    renderActions,
+}: Pick<ReviewDetailModalProps, "onClose" | "renderActions"> & { reviewId: number }) {
+    const t = useTranslations("review.detail");
+    const tCommon = useTranslations("common");
     const { data, isLoading, isError, error } = useReviewDetail(reviewId);
 
     return (
         <>
             <DialogHeader>
-                <DialogTitle>{data?.exhibitTitle ?? "리뷰 상세"}</DialogTitle>
+                <DialogTitle>{data?.exhibitTitle ?? t("title")}</DialogTitle>
             </DialogHeader>
 
-            {isLoading && <p className="py-8 text-center text-body-02-regular text-text-secondary">불러오는 중...</p>}
-            {isError && <p className="py-8 text-center text-body-02-regular text-red-500">불러오기 실패: {error instanceof Error ? error.message : "알 수 없는 오류"}</p>}
-            {data && <Body review={data} onClose={onClose} />}
+            {isLoading && <DetailSkeleton />}
+            {isError && <p className="py-8 text-center text-body-02-regular text-red-500">{t("loadFailed", { message: error instanceof Error ? error.message : tCommon("unknownError") })}</p>}
+            {data && <Body review={data} onClose={onClose} renderActions={renderActions} />}
         </>
     );
 }
 
-function Body({ review, onClose }: { review: ReviewDetail; onClose: () => void }) {
-    const meta = REVIEW_STATUS_META[review.status];
+function Body({
+    review,
+    onClose,
+    renderActions,
+}: Pick<ReviewDetailModalProps, "onClose" | "renderActions"> & { review: ReviewDetail }) {
+    const t = useTranslations("review");
+    const tCommon = useTranslations("common");
+
     return (
         <div className="flex flex-col gap-6">
             <dl className="grid grid-cols-2 gap-3 border-b border-gray-100 pb-4 sm:grid-cols-5">
-                <Field label="작성자" value={review.nickname} />
-                <Field label="방문일" value={review.visitDate?.slice(0, 10)} />
-                <Field label="작성일" value={review.createdAt?.slice(0, 10)} />
-                <Field label="스탬프 발급" value={review.stampIssued ? "발급" : "미발급"} />
+                <Field label={t("detail.nickname")} value={review.nickname} />
+                <Field label={t("detail.visitDate")} value={review.visitDate?.slice(0, 10)} />
+                <Field label={t("detail.createdAt")} value={review.createdAt?.slice(0, 10)} />
+                <Field label={t("detail.stampIssued")} value={review.stampIssued ? t("stamp.issued") : t("stamp.notIssued")} />
                 <div className="flex flex-col gap-0.5">
-                    <dt className="text-body-03-regular text-text-secondary">상태</dt>
+                    <dt className="text-body-03-regular text-text-secondary">{t("detail.status")}</dt>
                     <dd>
-                        <span className={`inline-flex rounded-full px-2.5 py-0.5 text-body-02-bold ${meta.className}`}>
-                            {meta.label}
+                        <span className={`inline-flex rounded-full px-2.5 py-0.5 text-body-02-bold ${REVIEW_STATUS_CLASS[review.status]}`}>
+                            {t(`status.${review.status}`)}
                         </span>
                     </dd>
                 </div>
@@ -61,7 +76,7 @@ function Body({ review, onClose }: { review: ReviewDetail; onClose: () => void }
 
             {review.status === "REJECTED" && review.rejectionReason && (
                 <p className="rounded-md bg-red-50 px-3 py-2 text-body-02-regular text-red-600">
-                    반려 사유: {review.rejectionReason}
+                    {t("detail.rejectionReason", { reason: review.rejectionReason })}
                 </p>
             )}
 
@@ -72,14 +87,14 @@ function Body({ review, onClose }: { review: ReviewDetail; onClose: () => void }
                         <img
                             key={url}
                             src={url}
-                            alt="리뷰 이미지"
+                            alt={t("detail.imageAlt")}
                             referrerPolicy="no-referrer"
                             className="aspect-square w-full rounded-lg border border-gray-100 object-cover"
                         />
                     ))}
                 </div>
             ) : (
-                <p className="text-body-02-regular text-text-secondary">첨부된 이미지가 없습니다.</p>
+                <p className="text-body-02-regular text-text-secondary">{t("detail.noImages")}</p>
             )}
 
             <div className="flex justify-end gap-2 border-t border-gray-100 pt-4">
@@ -88,9 +103,9 @@ function Body({ review, onClose }: { review: ReviewDetail; onClose: () => void }
                     onClick={onClose}
                     className="rounded-md border border-gray-200 px-4 py-2 text-body-02-regular text-text-primary hover:bg-gray-50"
                 >
-                    닫기
+                    {tCommon("close")}
                 </button>
-                <ReviewActionButtons review={review} onDone={onClose} />
+                {renderActions(review, onClose)}
             </div>
         </div>
     );

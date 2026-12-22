@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { CurationListItem } from "@/entities/curation/model/types";
 import { CURATION_STATUS_META, curationStatusKey } from "@/features/curation-list/lib/curation-status-meta";
 import { Button } from "@/shared/ui/button";
@@ -21,6 +22,9 @@ const formatPeriod = (from: string | null, to: string | null) =>
 export function CurationListTable({
     curations, selectedIds, allSelected, onToggle, onToggleAll, onDelete,
 }: CurationListTableProps) {
+    const t = useTranslations("curation.list.columns");
+    const tCommon = useTranslations("common");
+
     return (
         <table className="w-full border-collapse">
             <thead>
@@ -29,12 +33,12 @@ export function CurationListTable({
                         <input type="checkbox" checked={allSelected} onChange={onToggleAll}
                             className="h-4 w-4 cursor-pointer accent-text-primary" />
                     </th>
-                    <th className="px-4 py-3 text-left font-medium">큐레이션명</th>
-                    <th className="w-28 px-4 py-3 text-center font-medium">등록 전시 수</th>
-                    <th className="w-32 px-4 py-3 text-center font-medium">등록일</th>
-                    <th className="w-56 px-4 py-3 text-center font-medium">노출 기간</th>
-                    <th className="w-20 px-4 py-3 text-center font-medium">상태</th>
-                    <th className="w-28 px-4 py-3 text-center font-medium">관리</th>
+                    <th className="px-4 py-3 text-left font-medium">{t("title")}</th>
+                    <th className="w-28 px-4 py-3 text-center font-medium">{t("exhibitCount")}</th>
+                    <th className="w-32 px-4 py-3 text-center font-medium">{t("createdAt")}</th>
+                    <th className="w-56 px-4 py-3 text-center font-medium">{t("period")}</th>
+                    <th className="w-20 px-4 py-3 text-center font-medium">{t("status")}</th>
+                    <th className="w-28 px-4 py-3 text-center font-medium">{t("actions")}</th>
                 </tr>
             </thead>
             <tbody>
@@ -66,7 +70,7 @@ export function CurationListTable({
                             </td>
                             <td className="px-4 py-4 text-center">
                                 <Button size="sm" variant="outline" onClick={() => onDelete(c)}>
-                                    삭제
+                                    {tCommon("delete")}
                                 </Button>
                             </td>
                         </tr>

@@ -8,7 +8,8 @@ import {
     RowSelectionState,
     useReactTable,
 } from "@tanstack/react-table";
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import type { ExhibitListItem, ExhibitSortField } from "@/entities/exhibit/model/types";
 import type { SortDirection } from "@/shared/api/types";
@@ -22,6 +23,7 @@ interface ExhibitListTableProps {
     rowSelection: RowSelectionState;
     onRowSelectionChange: OnChangeFn<RowSelectionState>;
     onTitleClick: (id: number) => void;
+    renderActions: (exhibit: ExhibitListItem) => ReactNode;
 }
 
 const ALIGN_CLASS = {
@@ -38,10 +40,12 @@ export function ExhibitListTable({
     rowSelection,
     onRowSelectionChange,
     onTitleClick,
+    renderActions,
 }: ExhibitListTableProps) {
+    const t = useTranslations("exhibit.list");
     const columns = useMemo(
-        () => createExhibitColumns(onTitleClick),
-        [onTitleClick],
+        () => createExhibitColumns({ t, onTitleClick, renderActions }),
+        [t, onTitleClick, renderActions],
     );
 
     // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table은 아직 React Compiler와 호환되는 대체 API가 없다

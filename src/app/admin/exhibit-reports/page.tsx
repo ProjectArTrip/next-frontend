@@ -1,33 +1,26 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { ExhibitReportListSection } from "@/features/exhibit-report-list/ui/exhibit-report-list-section";
+import { ListSkeleton } from "@/shared/ui/skeleton";
 
-export const metadata: Metadata = {
-    title: "전시 제안 요청 관리",
-    description: "ARTTRIP 관리자 페이지 - 전시 제안 요청 관리",
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations("page.exhibitReports");
+    return { title: t("title"), description: t("description") };
+}
 
-export default function AdminExhibitReportsPage() {
+export default async function AdminExhibitReportsPage() {
+    const t = await getTranslations("page.exhibitReports");
     return (
         <div className="flex flex-col gap-6 p-10">
             <header className="flex items-center justify-between">
-                <h1 className="text-headline font-bold text-text-primary">전시 제안 요청 관리</h1>
+                <h1 className="text-headline font-bold text-text-primary">{t("title")}</h1>
             </header>
             <section className="rounded-2xl border border-gray-50 bg-gray-0 p-8">
-                <Suspense fallback={<Skeleton />}>
+                <Suspense fallback={<ListSkeleton />}>
                     <ExhibitReportListSection />
                 </Suspense>
             </section>
-        </div>
-    );
-}
-
-function Skeleton() {
-    return (
-        <div className="flex flex-col gap-3">
-            {Array.from({ length: 5 }).map((_, i) => (
-                <div key={i} className="h-12 animate-pulse bg-gray-50" />
-            ))}
         </div>
     );
 }

@@ -1,11 +1,12 @@
 import { ExhibitDetailSection } from "@/features/exhibit-detail/ui/exhibit-detail-section";
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-export const metadata: Metadata = {
-    title: "전시 상세",
-    description: "ARTTRIP 관리자 페이지 - 전시 상세",
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations("page.exhibitDetail");
+    return { title: t("title"), description: t("description") };
+}
 
 interface PageProps {
     params: Promise<{ id: string }>;

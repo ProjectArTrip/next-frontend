@@ -3,16 +3,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
-import { useExhibitDetail } from "@/features/exhibit-edit/model/use-exhibit-detail";
+import { useQuery } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
+import { exhibitDetailQueryOptions } from "@/entities/exhibit/api/exhibit-detail-query";
 import type { ExhibitDetail } from "@/entities/exhibit/model/types";
 import { HtmlContent } from "@/shared/ui/html-content";
+import { DetailSkeleton } from "@/shared/ui/skeleton";
 
 interface ExhibitDetailSectionProps {
     exhibitId: number;
 }
 
 export function ExhibitDetailSection({ exhibitId }: ExhibitDetailSectionProps) {
-    const { data, isLoading, isError, error } = useExhibitDetail(exhibitId);
+    const t = useTranslations("exhibit.detail");
+    const tCommon = useTranslations("common");
+    const { data, isLoading, isError, error } = useQuery(exhibitDetailQueryOptions(exhibitId));
 
     return (
         <div className="flex flex-col gap-6">
@@ -22,24 +27,24 @@ export function ExhibitDetailSection({ exhibitId }: ExhibitDetailSectionProps) {
                     className="flex w-fit items-center gap-2 text-headline-04 font-bold text-text-primary hover:opacity-80"
                 >
                     <ChevronLeft className="h-6 w-6" />
-                    전시 상세
+                    {t("title")}
                 </Link>
                 {data && (
                     <Link
                         href={`/admin/exhibits/${exhibitId}/edit`}
                         className="rounded-md bg-primary-300 px-4 py-2 text-body-02-regular text-white hover:opacity-90"
                     >
-                        수정하기
+                        {t("edit")}
                     </Link>
                 )}
             </div>
 
-            {isLoading && (
-                <p className="text-body-01-regular text-text-secondary">불러오는 중...</p>
-            )}
+            {isLoading && <DetailSkeleton />}
             {isError && (
                 <p className="text-body-01-regular text-red-500">
-                    에러: {error instanceof Error ? error.message : "알 수 없는 오류"}
+                    {tCommon("errorMessage", {
+                        message: error instanceof Error ? error.message : tCommon("unknownError"),
+                    })}
                 </p>
             )}
             {data && <ExhibitDetailView exhibit={data} />}
@@ -48,12 +53,7 @@ export function ExhibitDetailSection({ exhibitId }: ExhibitDetailSectionProps) {
 }
 
 function ExhibitDetailView({ exhibit }: { exhibit: ExhibitDetail }) {
-    const statusLabel: Record<string, string> = {
-        UPCOMING: "전시 예정",
-        ONGOING: "진행 중",
-        ENDING_SOON: "마감 임박",
-        FINISHED: "전시 종료",
-    };
+    const t = useTranslations("exhibit");
 
     return (
         <div className="flex flex-col gap-8">
@@ -71,56 +71,56 @@ function ExhibitDetailView({ exhibit }: { exhibit: ExhibitDetail }) {
             )}
 
             <section className="flex flex-col gap-4">
-                <h2 className="text-body-01-bold text-text-primary">기본 정보</h2>
+                <h2 className="text-body-01-bold text-text-primary">{t("sections.basic")}</h2>
                 <dl className="grid grid-cols-1 gap-3">
-                    <DetailRow label="제목" value={exhibit.title} />
-                    <DetailRow label="설명" value={exhibit.description} html />
-                    <DetailRow label="상태" value={statusLabel[exhibit.status] ?? exhibit.status} />
+                    <DetailRow label={t("fields.title")} value={exhibit.title} />
+                    <DetailRow label={t("fields.description")} value={exhibit.description} html />
+                    <DetailRow label={t("fields.status")} value={t(`status.${exhibit.status}`)} />
                 </dl>
             </section>
 
             <section className="flex flex-col gap-4">
-                <h2 className="text-body-01-bold text-text-primary">일정</h2>
+                <h2 className="text-body-01-bold text-text-primary">{t("sections.schedule")}</h2>
                 <dl className="grid grid-cols-2 gap-3">
-                    <DetailRow label="시작일" value={exhibit.startDate} />
-                    <DetailRow label="종료일" value={exhibit.endDate} />
+                    <DetailRow label={t("fields.startDate")} value={exhibit.startDate} />
+                    <DetailRow label={t("fields.endDate")} value={exhibit.endDate} />
                 </dl>
             </section>
 
             <section className="flex flex-col gap-4">
-                <h2 className="text-body-01-bold text-text-primary">장소</h2>
+                <h2 className="text-body-01-bold text-text-primary">{t("sections.location")}</h2>
                 <dl className="grid grid-cols-2 gap-3">
-                    <DetailRow label="전시관명" value={exhibit.exhibitHallName} />
-                    <DetailRow label="국내 여부" value={exhibit.isDomestic ? "국내" : "해외"} />
-                    <DetailRow label="국가" value={exhibit.country} />
-                    <DetailRow label="지역" value={exhibit.region} />
-                    <DetailRow label="주소" value={exhibit.address} />
-                    <DetailRow label="위도" value={exhibit.latitude != null ? String(exhibit.latitude) : "-"} />
-                    <DetailRow label="경도" value={exhibit.longitude != null ? String(exhibit.longitude) : "-"} />
+                    <DetailRow label={t("fields.hallName")} value={exhibit.exhibitHallName} />
+                    <DetailRow label={t("fields.isDomestic")} value={exhibit.isDomestic ? t("detail.domestic") : t("detail.overseas")} />
+                    <DetailRow label={t("fields.country")} value={exhibit.country} />
+                    <DetailRow label={t("fields.region")} value={exhibit.region} />
+                    <DetailRow label={t("fields.address")} value={exhibit.address} />
+                    <DetailRow label={t("fields.latitude")} value={exhibit.latitude != null ? String(exhibit.latitude) : "-"} />
+                    <DetailRow label={t("fields.longitude")} value={exhibit.longitude != null ? String(exhibit.longitude) : "-"} />
                 </dl>
             </section>
 
             <section className="flex flex-col gap-4">
-                <h2 className="text-body-01-bold text-text-primary">미디어</h2>
+                <h2 className="text-body-01-bold text-text-primary">{t("sections.media")}</h2>
                 <dl className="grid grid-cols-1 gap-3">
-                    <DetailRow label="포스터 URL" value={exhibit.posterUrl} />
-                    <DetailRow label="예약 링크" value={exhibit.ticketUrl} />
+                    <DetailRow label={t("fields.posterUrl")} value={exhibit.posterUrl} />
+                    <DetailRow label={t("fields.ticketUrl")} value={exhibit.ticketUrl} />
                 </dl>
             </section>
 
             <section className="flex flex-col gap-4">
-                <h2 className="text-body-01-bold text-text-primary">운영 정보</h2>
+                <h2 className="text-body-01-bold text-text-primary">{t("sections.operation")}</h2>
                 <dl className="grid grid-cols-2 gap-3">
-                    <DetailRow label="전화번호" value={exhibit.phone} />
-                    <DetailRow label="영업시간" value={exhibit.openingHours} multiline />
+                    <DetailRow label={t("fields.phone")} value={exhibit.phone} />
+                    <DetailRow label={t("fields.openingHours")} value={exhibit.openingHours} multiline />
                 </dl>
             </section>
 
             <section className="flex flex-col gap-4">
-                <h2 className="text-body-01-bold text-text-primary">분류</h2>
+                <h2 className="text-body-01-bold text-text-primary">{t("sections.category")}</h2>
                 <dl className="grid grid-cols-2 gap-3">
-                    <DetailRow label="장르" value={exhibit.genres?.join(", ")} />
-                    <DetailRow label="스타일" value={exhibit.styles?.join(", ")} />
+                    <DetailRow label={t("fields.genres")} value={exhibit.genres?.join(", ")} />
+                    <DetailRow label={t("fields.styles")} value={exhibit.styles?.join(", ")} />
                 </dl>
             </section>
         </div>

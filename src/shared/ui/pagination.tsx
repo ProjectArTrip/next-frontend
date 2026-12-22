@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/shared/lib/cn"
 
 interface PaginationProps {
@@ -16,6 +17,7 @@ export function Pagination({
     totalPages,
     onPageChange,
 }: PaginationProps) {
+    const t = useTranslations("common");
     if (totalPages <= 1) return null;
 
     const pageNumbers = buildPageNumbers(currentPage, totalPages)
@@ -27,7 +29,7 @@ export function Pagination({
             <PageButton
                 onClick={() => onPageChange(currentPage - 1)}
                 disabled={!canPrev}
-                aria-label="이전">
+                aria-label={t("previousPage")}>
                     <ChevronLeft className="h-4 w-4" />
             </PageButton>
             {pageNumbers.map((num) => (
@@ -35,7 +37,7 @@ export function Pagination({
                 key={num}
                 onClick={() => onPageChange(num)}
                 active={num === currentPage}
-                aria-label={`${num}페이지`}
+                aria-label={t("pageNumber", { page: num })}
                 aria-current={num === currentPage ? "page" : undefined}>
                     {num}
                 </PageButton>
@@ -44,7 +46,7 @@ export function Pagination({
             <PageButton
             onClick={() => onPageChange(currentPage + 1)}
             disabled={!canNext}
-            aria-label="다음">
+            aria-label={t("nextPage")}>
                 <ChevronRight className="h-4 w-4" />
             </PageButton>
         </nav>

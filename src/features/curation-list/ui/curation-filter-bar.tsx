@@ -1,13 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { useCurationListQuery } from "@/features/curation-list/model/use-curation-list-query";
-import { ACTIVE_OPTIONS, type ActiveFilter } from "@/features/curation-list/lib/filter-options";
+import { ACTIVE_FILTERS, type ActiveFilter } from "@/features/curation-list/lib/filter-options";
 import { FilterDropdown } from "@/shared/ui/filter-dropdown";
 import { DateRangePicker } from "@/shared/ui/date-range-picker";
 import { CurationSearchInput } from "@/features/curation-list/ui/curation-search-input";
 
 export function CurationFilterBar() {
+    const t = useTranslations("curation.filter");
+    const tCommon = useTranslations("common");
     const { filters, applyFilters, resetFilters } = useCurationListQuery();
     const [keyword, setKeyword] = useState(filters.keyword ?? "");
 
@@ -22,13 +25,18 @@ export function CurationFilterBar() {
     const activeValue: ActiveFilter | undefined =
         filters.active === undefined ? undefined : filters.active ? "on" : "off";
 
+    const activeOptions = [
+        { value: undefined, label: tCommon("allStatuses") },
+        ...ACTIVE_FILTERS.map((value) => ({ value, label: t(`active.${value}`) })),
+    ];
+
     return (
         <div className="flex flex-col gap-4">
             <CurationSearchInput value={keyword} onChange={setKeyword} onSubmit={handleKeywordSubmit} />
             <div className="flex flex-wrap items-center gap-2">
                 <FilterDropdown
-                    placeholder="노출 상태"
-                    options={ACTIVE_OPTIONS}
+                    placeholder={t("activePlaceholder")}
+                    options={activeOptions}
                     value={activeValue}
                     onChange={(v) => applyFilters({ ...filters, active: v === undefined ? undefined : v === "on" })}
                 />
@@ -42,7 +50,7 @@ export function CurationFilterBar() {
                     onClick={resetFilters}
                     className="text-body-02-regular text-text-secondary underline underline-offset-2 hover:text-text-primary"
                 >
-                    전체 초기화
+                    {t("reset")}
                 </button>
             </div>
         </div>

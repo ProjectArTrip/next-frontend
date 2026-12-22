@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 
 interface ConfirmDialogProps {
     open: boolean;
@@ -20,12 +21,14 @@ export function ConfirmDialog({
     open,
     title,
     description,
-    confirmLabel = "확인",
-    cancelLabel = "취소",
+    confirmLabel,
+    cancelLabel,
     confirmVariant = "primary",
     onConfirm,
     onCancel,
 }: ConfirmDialogProps) {
+    const t = useTranslations("common");
+
     useEffect(() => {
         if (!open) return;
         const handleKeyDown = (event: KeyboardEvent) => {
@@ -62,14 +65,14 @@ export function ConfirmDialog({
                         onClick={onCancel}
                         className="rounded-md border-gray-200 px-4 py-2 text-body-02-regular text-text-primary hover:bg-gray-05"
                     >
-                        {cancelLabel}
+                        {cancelLabel ?? t("cancel")}
                     </button>
                     <button
                         type="button"
                         onClick={onConfirm}
                         className={`rounded-md px-4 py-2 text-body-02-regular ${CONFIRM_BUTTON_CLASS[confirmVariant]}`}
                     >
-                        {confirmLabel}
+                        {confirmLabel ?? t("confirm")}
                     </button>
                 </div>
             </div>

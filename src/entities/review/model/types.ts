@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { pageSchema, type Page } from "@/shared/api/types";
 
-export type ReviewStatus = "PENDING" | "APPROVED" | "REJECTED";
+export const REVIEW_STATUSES = ["PENDING", "APPROVED", "REJECTED"] as const;
+
+export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
 
 export type ReviewSortField = "createdAt" | "visitDate";
 
@@ -29,7 +31,7 @@ export type ReviewListResponse = Page<ReviewListItem>;
 // shortcut: 백엔드에 리뷰 관리자 API가 아직 없어 기존 프론트 타입을 그대로 옮겼다. 백엔드 라우트가 생기면 응답과 대조한다
 export const reviewDetailSchema: z.ZodType<ReviewDetail> = z.object({
     reviewId: z.number(),
-    status: z.enum(["PENDING", "APPROVED", "REJECTED"]),
+    status: z.enum(REVIEW_STATUSES),
     rejectionReason: z.string().nullable(),
     rejectedAt: z.string().nullable(),
     userId: z.number(),
