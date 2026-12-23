@@ -164,9 +164,10 @@ export function ExhibitEditForm({ initial, returnUrl, isDeleting, onDelete }: Ex
 
             <section className="flex flex-col gap-4">
                 <h2 className="text-body-01-bold text-text-primary">{t("sections.media")}</h2>
-                <FormField label={t("fields.posterUrl")}>
+                <FormField label={t("fields.posterUrl")} group>
                     <div className="flex gap-3">
                         <input type="url" value={form.posterUrl}
+                            aria-label={t("fields.posterUrl")}
                             onChange={(e) => setField("posterUrl", e.target.value)}
                             placeholder="https://..."
                             className={`${INPUT_CLASS} flex-1`} />
@@ -201,7 +202,7 @@ export function ExhibitEditForm({ initial, returnUrl, isDeleting, onDelete }: Ex
 
             <section className="flex flex-col gap-4">
                 <h2 className="text-body-01-bold text-text-primary">{t("sections.category")}</h2>
-                <FormField label={t("fields.genres")}>
+                <FormField label={t("fields.genres")} group>
                     <MultiSelectChips
                         options={genreNames}
                         value={form.genres}
@@ -209,7 +210,7 @@ export function ExhibitEditForm({ initial, returnUrl, isDeleting, onDelete }: Ex
                         placeholder={t("form.genresPlaceholder")}
                     />
                 </FormField>
-                <FormField label={t("fields.styles")}>
+                <FormField label={t("fields.styles")} group>
                     <MultiSelectChips
                         options={styleNames}
                         value={form.styles}

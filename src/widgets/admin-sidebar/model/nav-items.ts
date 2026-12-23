@@ -5,6 +5,7 @@ import {
     MessageSquare,
     Bell,
     UserCog,
+    Image,
     type LucideIcon,
 } from "lucide-react";
 import type messages from "@/shared/i18n/messages/ko.json";
@@ -25,4 +26,5 @@ export const ADMIN_NAV_ITEMS: NavItem[] = [
     { labelKey: "reviews", href: "/admin/reviews", icon: MessageSquare },
     { labelKey: "exhibitReports", href: "/admin/exhibit-reports", icon: UserCog },
     { labelKey: "notices", href: "/admin/notices", icon: Bell },
+    { labelKey: "banners", href: "/admin/banners", icon: Image },
 ];

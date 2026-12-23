@@ -6,7 +6,7 @@ import { getExhibits, type GetExhibitsParams } from "@/entities/exhibit/api/get-
 export function useExhibits(params: GetExhibitsParams = {}) {
     return useQuery({
         queryKey: ["exhibits", params],
-        queryFn: () => getExhibits(params),
+        queryFn: ({ signal }) => getExhibits(params, signal),
         placeholderData: (previous) => previous,
     });
 }

@@ -349,7 +349,7 @@ export function ExhibitCreateForm() {
             <section className="flex flex-col gap-4">
                 <h2 className="text-body-01-bold text-text-primary">{t("sections.category")}</h2>
                 <div className="grid grid-cols-2 gap-4">
-                    <FormField label={t("fields.genres")}>
+                    <FormField label={t("fields.genres")} group>
                         <MultiSelectChips
                             options={genreNames}
                             value={form.genres}
@@ -357,7 +357,7 @@ export function ExhibitCreateForm() {
                             placeholder={t("form.genresPlaceholder")}
                         />
                     </FormField>
-                    <FormField label={t("fields.styles")}>
+                    <FormField label={t("fields.styles")} group>
                         <MultiSelectChips
                             options={styleNames}
                             value={form.styles}

@@ -29,6 +29,7 @@
     },
     "nav": {
         "exhibits": "전시 관리",
+        "banners": "배너 관리",
         "curations": "큐레이션 관리",
         "artistRequests": "아티스트 신청 관리",
         "reviews": "전시 리뷰 관리",
@@ -212,6 +213,10 @@
         "reviews": {
             "title": "전시 리뷰 관리",
             "description": "ARTTRIP 관리자 페이지 - 전시 리뷰 관리"
+        },
+        "banners": {
+            "title": "배너 관리",
+            "description": "ARTTRIP 관리자 페이지 - 배너 관리"
         },
         "notices": {
             "title": "공지사항",
@@ -445,6 +450,64 @@
                 "etc": "기타"
             },
             "placeholder": "반려 사유를 입력하세요."
+        }
+    },
+    "banner": {
+        "type": {
+            "GENERAL": "일반",
+            "ARTIST_REGISTER": "아티스트 신청",
+            "EXHIBIT_REPORT": "전시 제안"
+        },
+        "status": {
+            "UPCOMING": "예정",
+            "ONGOING": "진행 중",
+            "FINISHED": "종료"
+        },
+        "list": {
+            "columns": {
+                "image": "이미지",
+                "title": "제목",
+                "type": "종류",
+                "period": "노출 기간",
+                "status": "상태",
+                "active": "활성",
+                "actions": "관리"
+            },
+            "create": "배너 등록",
+            "empty": "등록된 배너가 없습니다.",
+            "activeLabel": "{title} 배너 활성",
+            "changeActiveFailed": "활성 상태를 바꾸지 못했습니다. 다시 시도해 주세요.",
+            "deleteFailed": "배너를 삭제하지 못했습니다. 다시 시도해 주세요.",
+            "deleteTitle": "배너를 삭제하시겠습니까?",
+            "deleteDescription": "\"{title}\" 배너가 삭제됩니다."
+        },
+        "form": {
+            "createTitle": "배너 등록",
+            "editTitle": "배너 수정",
+            "title": "제목",
+            "image": "이미지",
+            "imageSelect": "파일 업로드",
+            "imageEditHint": "수정할 때도 이미지를 다시 선택해야 합니다.",
+            "exhibit": "연결할 전시",
+            "exhibitEmpty": "선택한 전시가 없습니다.",
+            "exhibitSelected": "선택한 전시: {title}",
+            "exhibitPlaceholder": "전시 제목으로 검색하세요.",
+            "exhibitSearch": "검색",
+            "exhibitNoResult": "검색 결과가 없습니다.",
+            "exhibitLoadFailed": "전시 목록을 불러오지 못했습니다.",
+            "period": "노출 기간",
+            "displayOrder": "표시 순서 (작은 숫자가 먼저)",
+            "active": "활성",
+            "create": "등록하기",
+            "edit": "수정하기",
+            "saveFailed": "배너를 저장하지 못했습니다. 다시 시도해 주세요.",
+            "errors": {
+                "title": "제목을 1자 이상 100자 이하로 입력하세요.",
+                "image": "이미지를 선택하세요.",
+                "exhibit": "연결할 전시를 선택하세요.",
+                "period": "시작일과 종료일을 모두 선택하세요.",
+                "displayOrder": "0 이상의 정수를 입력하세요."
+            }
         }
     },
     "notice": {
