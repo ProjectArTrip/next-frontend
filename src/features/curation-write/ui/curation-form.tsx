@@ -9,6 +9,8 @@ import { REFRESH_CYCLES, SORT_TYPES } from "@/features/curation-write/lib/curati
 import { ExhibitPicker, type SelectedExhibit } from "@/features/curation-write/ui/exhibit-picker";
 import { Button } from "@/shared/ui/button";
 import { FilterDropdown } from "@/shared/ui/filter-dropdown";
+import { FormField } from "@/shared/ui/form-field";
+import { Switch } from "@/shared/ui/switch";
 import type { CurationDetail, RefreshCycle, SortType } from "@/entities/curation/model/types";
 
 const INPUT_CLASS = "w-full rounded-md border border-gray-200 px-3 py-2 text-body-01-regular outline-none focus:border-primary-300";
@@ -64,26 +66,22 @@ export function CurationForm({ initial }: CurationFormProps) {
     return (
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <div className="flex flex-col gap-5">
-                <Field label={t("active")}>
+                <FormField label={t("active")} group>
                     <div className="flex items-center gap-2">
-                        <button
-                            type="button"
-                            role="switch"
-                            aria-checked={active}
-                            onClick={() => setActive(!active)}
-                            className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${active ? "bg-primary-300" : "bg-gray-200"}`}
-                        >
-                            <span className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${active ? "translate-x-[22px]" : "translate-x-[2px]"}`} />
-                        </button>
+                        <Switch
+                            checked={active}
+                            aria-label={t("active")}
+                            onChange={(e) => setActive(e.target.checked)}
+                        />
                         <span className="text-body-02-regular text-text-secondary">{active ? t("activeOn") : t("activeOff")}</span>
                     </div>
-                </Field>
-                <Field label={t("title")}>
+                </FormField>
+                <FormField label={t("title")}>
                     <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("titlePlaceholder")} className={INPUT_CLASS} />
-                </Field>
+                </FormField>
 
                 <div className="grid grid-cols-2 gap-3">
-                    <Field label={t("refreshCycle")}>
+                    <FormField label={t("refreshCycle")}>
                         <FilterDropdown
                             placeholder={t("refreshCycle")}
                             options={refreshCycleOptions}
@@ -91,8 +89,8 @@ export function CurationForm({ initial }: CurationFormProps) {
                             onChange={(v) => { if (v) setRefreshCycle(v); }}
                             className="w-full"
                         />
-                    </Field>
-                    <Field label={t("sortType")}>
+                    </FormField>
+                    <FormField label={t("sortType")}>
                         <FilterDropdown
                             placeholder={t("sortType")}
                             options={sortTypeOptions}
@@ -100,16 +98,16 @@ export function CurationForm({ initial }: CurationFormProps) {
                             onChange={(v) => { if (v) setSortType(v); }}
                             className="w-full"
                         />
-                    </Field>
+                    </FormField>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
-                    <Field label={t("visibleFrom")}>
+                    <FormField label={t("visibleFrom")}>
                         <input type="date" value={visibleFrom} onChange={(e) => setVisibleFrom(e.target.value)} className={INPUT_CLASS} />
-                    </Field>
-                    <Field label={t("visibleTo")}>
+                    </FormField>
+                    <FormField label={t("visibleTo")}>
                         <input type="date" value={visibleTo} onChange={(e) => setVisibleTo(e.target.value)} className={INPUT_CLASS} />
-                    </Field>
+                    </FormField>
                 </div>
 
             </div>
@@ -127,15 +125,6 @@ export function CurationForm({ initial }: CurationFormProps) {
                     {isPending ? tCommon("processing") : isEdit ? tCommon("edit") : tCommon("register")}
                 </Button>
             </div>
-        </div>
-    );
-}
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-    return (
-        <div className="flex flex-col gap-1.5">
-            <label className="text-body-02-bold text-text-primary">{label}</label>
-            {children}
         </div>
     );
 }

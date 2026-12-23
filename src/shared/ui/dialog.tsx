@@ -28,6 +28,13 @@ export function DialogContent({
                 "fixed left-1/2 top-1/2 z-50 grid w-full max-w-md -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl border border-gray-50 bg-gray-0 p-6 shadow-lg",
                 className,
             )}
+            onEscapeKeyDown={(event) => {
+                // 창 안의 달력이 열려 있으면 Escape는 달력만 닫는다
+                const popover = document.querySelector<HTMLElement>(":popover-open");
+                if (!popover) return;
+                event.preventDefault();
+                popover.hidePopover();
+            }}
             {...props}
             >
                 {children}

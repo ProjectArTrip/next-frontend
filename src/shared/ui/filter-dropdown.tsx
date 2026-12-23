@@ -2,7 +2,7 @@
 "use client";
 
 import { Check, ChevronDown } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/shared/lib/cn";
 
 export interface DropdownOption<T extends string> {
@@ -17,6 +17,8 @@ interface FilterDropdownProps<T extends string> {
     onChange: (value: T | undefined) => void;
     disabled?: boolean;
     className?: string;
+    id?: string;
+    "aria-labelledby"?: string;
 }
 
 export function FilterDropdown<T extends string>({
@@ -26,7 +28,10 @@ export function FilterDropdown<T extends string>({
     onChange,
     disabled = false,
     className,
+    id,
+    "aria-labelledby": labelledBy,
 }: FilterDropdownProps<T>) {
+    const valueId = useId();
     const [open, setOpen] = useState(false);
     const rootRef = useRef<HTMLDivElement>(null);
 
@@ -47,12 +52,15 @@ export function FilterDropdown<T extends string>({
         <div ref={rootRef} className={cn("relative w-40", className)}>
             <button
                 type="button"
+                id={id}
+                // 라벨만 연결하면 고른 값이 읽히지 않아 값도 이름에 넣는다
+                aria-labelledby={labelledBy && `${labelledBy} ${valueId}`}
                 disabled={disabled}
                 onClick={() => setOpen((prev) => !prev)}
                 className="flex w-full items-center justify-between rounded-md border border-gray-200 bg-white px-3 py-2 text-body-02-regular hover:bg-gray-50 disabled:cursor-not-allowed
   disabled:opacity-40"
             >
-                <span className={hasSelection ? "text-text-primary" : "text-text-secondary"}>{displayLabel}</span>
+                <span id={valueId} className={hasSelection ? "text-text-primary" : "text-text-secondary"}>{displayLabel}</span>
                 <ChevronDown className={`h-4 w-4 text-text-secondary transition-transform ${open ? "rotate-180" : ""}`} />
             </button>
             {open && (

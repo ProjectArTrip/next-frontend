@@ -42,7 +42,7 @@ export function ExhibitPicker({ selected, onChange }: ExhibitPickerProps) {
 
     const { data: exhibitData, isFetching, error } = useQuery({
         queryKey: ["exhibit-picker", activeFilter],
-        queryFn: () => getExhibits({ ...activeFilter, size: 50 }),
+        queryFn: ({ signal }) => getExhibits({ ...activeFilter, size: 50 }, signal),
         enabled: activeFilter !== null,
     });
 

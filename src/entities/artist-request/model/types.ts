@@ -18,6 +18,13 @@ export const artistRequestListSchema = z.object({
     hasNext: z.boolean(),
 });
 
+export const artistRequestDetailSchema = z.object({
+    application: artistRequestSchema,
+    applicant: z.object({ id: z.number(), nickname: z.string() }),
+    reviewedBy: z.number().nullable(),
+});
+
 export type ArtistRequestStatus = (typeof ARTIST_REQUEST_STATUSES)[number];
 export type ArtistRequest = z.infer<typeof artistRequestSchema>;
 export type ArtistRequestList = z.infer<typeof artistRequestListSchema>;
+export type ArtistRequestDetail = z.infer<typeof artistRequestDetailSchema>;

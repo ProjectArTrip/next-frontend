@@ -27,7 +27,10 @@ const DEFAULT_PAGE_SIZE = 20;
 const nonEmpty = <T>(arr: T[] | undefined): T[] | undefined =>
     arr && arr.length > 0 ? arr : undefined;
 
-export function getExhibits(params: GetExhibitsParams = {}): Promise<ExhibitListResponse> {
+export function getExhibits(
+    params: GetExhibitsParams = {},
+    signal?: AbortSignal,
+): Promise<ExhibitListResponse> {
     return apiClient.get(EXHIBIT_ENDPOINTS.list, {
         query: {
             page: (params.page ?? 1) - 1,
@@ -43,5 +46,6 @@ export function getExhibits(params: GetExhibitsParams = {}): Promise<ExhibitList
             endDate: params.endDate,
         },
         schema: exhibitListSchema,
+        signal,
     });
 }
