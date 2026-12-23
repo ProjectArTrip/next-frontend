@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import type { BannerListItem } from "@/entities/banner/model/types";
+import { BANNER_PAGE_SIZE } from "@/features/banner-list/lib/page-size";
 import { useBannerListQuery } from "@/features/banner-list/model/use-banner-list-query";
 import { useDeleteBanner } from "@/features/banner-list/model/use-banner-mutations";
 import { useBanners } from "@/features/banner-list/model/use-banners";
@@ -14,8 +15,6 @@ import { ListSkeleton } from "@/shared/ui/skeleton";
 import { PlusCircle } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 
-const PAGE_SIZE = 20;
-
 interface BannerListSectionProps {
     onCreate: () => void;
     onEdit: (banner: BannerListItem) => void;
@@ -25,7 +24,7 @@ export function BannerListSection({ onCreate, onEdit }: BannerListSectionProps) 
     const t = useTranslations("banner.list");
     const tCommon = useTranslations("common");
     const { page, setPage } = useBannerListQuery();
-    const { data, isLoading, isError, error, isFetching } = useBanners({ page, size: PAGE_SIZE });
+    const { data, isLoading, isError, error, isFetching } = useBanners({ page, size: BANNER_PAGE_SIZE });
     const [deleteTarget, setDeleteTarget] = useState<BannerListItem | null>(null);
     const remove = useDeleteBanner();
 

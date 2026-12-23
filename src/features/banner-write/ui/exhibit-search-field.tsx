@@ -2,9 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { useQuery } from "@tanstack/react-query";
-import { exhibitDetailQueryOptions } from "@/entities/exhibit/api/exhibit-detail-query";
-import { getExhibits } from "@/entities/exhibit/api/get-exhibits";
+import { useExhibitSearch, useSelectedExhibit } from "@/features/banner-write/model/use-exhibit-search";
 import { getApiErrorMessage } from "@/shared/api/error-message";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
@@ -20,17 +18,8 @@ export function ExhibitSearchField({ value, onChange }: ExhibitSearchFieldProps)
     const [input, setInput] = useState("");
     const [keyword, setKeyword] = useState("");
 
-    const results = useQuery({
-        queryKey: ["exhibit-picker", { keyword }],
-        queryFn: ({ signal }) => getExhibits({ keyword }, signal),
-        enabled: keyword !== "",
-    });
-
-    // 배너 목록은 전시 번호만 주므로 제목은 전시 상세에서 읽는다
-    const selected = useQuery({
-        ...exhibitDetailQueryOptions(value ?? 0),
-        enabled: value !== null,
-    });
+    const results = useExhibitSearch(keyword);
+    const selected = useSelectedExhibit(value);
 
     const search = () => setKeyword(input.trim());
 

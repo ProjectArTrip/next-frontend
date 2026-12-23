@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ImageUp } from "lucide-react";
+import { BANNER_IMAGE_TYPES } from "@/features/banner-write/model/banner-form-schema";
 import { Button } from "@/shared/ui/button";
 
 interface BannerImageFieldProps {
@@ -38,7 +39,7 @@ export function BannerImageField({ currentImageUrl, onChange }: BannerImageField
                     {t("imageSelect")}
                     <input
                         type="file"
-                        accept="image/jpeg,image/png,image/webp"
+                        accept={BANNER_IMAGE_TYPES.join(",")}
                         onChange={(e) => {
                             const file = e.target.files?.[0];
                             if (!file) return;
