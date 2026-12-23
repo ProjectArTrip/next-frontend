@@ -1,6 +1,6 @@
 # ARTRIP Admin Frontend
 
-ARTRIP(아트트립) 관리자 웹이다. 해외/국내 전시를 등록하고, 큐레이션을 구성하고, 아티스트 신청을 심사하는 화면을 관리자에게 제공한다.
+ARTRIP(아트트립) 관리자 웹이다. 해외/국내 전시를 등록하고, 배너를 관리하고, 아티스트 신청을 심사하는 화면을 관리자에게 제공한다.
 백엔드는 FastAPI(`/api/v1`)이고, 이 저장소는 그 API를 호출하는 화면만 담당한다.
 
 ## 기술 스택
@@ -66,7 +66,7 @@ app → widgets → features → entities → shared
 ```
 
 - 같은 층의 다른 slice끼리는 import하지 않는다. 예를 들어 `features/artist-request-list`가 `features/artist-request-moderation`을 직접 쓰면 안 되고, 둘을 합치는 일은 위 층인 `widgets`가 한다.
-- `shared`에는 전시, 큐레이션 같은 도메인 이름이 들어오지 않는다.
+- `shared`에는 전시, 배너 같은 도메인 이름이 들어오지 않는다.
 - 경로는 항상 `@/` alias를 쓴다.
 
 slice 안은 세그먼트로 나눈다.
@@ -91,8 +91,8 @@ slice 안은 세그먼트로 나눈다.
 - **응답은 zod 스키마로 검증한다.** 타입만 붙여서 응답을 믿지 않는다. 백엔드 응답이 바뀌면 화면 여기저기서 `undefined`가 터지는 대신, 검증 단계에서 바로 실패하게 하려는 것이다.
 
 ```ts
-export function getCurationDetail(curationId: number): Promise<CurationDetail> {
-    return apiClient.get(CURATION_ENDPOINTS.detail(curationId), { schema: curationDetailSchema });
+export function getArtistRequestDetail(requestId: number, signal?: AbortSignal): Promise<ArtistRequestDetail> {
+    return apiClient.get(ARTIST_REQUEST_ENDPOINTS.detail(requestId), { schema: artistRequestDetailSchema, signal });
 }
 ```
 
@@ -164,7 +164,7 @@ PR은 Claude가 한국어로 리뷰한다. 설정은 `.github/workflows/claude-r
 
 ## 현재 상태
 
-- 연결된 화면: 로그인(구글), 전시 목록/상세/등록/수정/삭제, 엑셀(xlsx) 일괄 등록, 큐레이션 목록/등록/수정/삭제, 아티스트 신청 심사
-- 백엔드 API가 아직 없는 화면: 공지사항, 전시 리뷰, 전시 제안 요청 (메뉴는 있지만 데이터를 불러오지 못한다)
+- 연결된 화면: 로그인(구글), 전시 목록/상세/등록/수정/삭제, 엑셀(xlsx) 일괄 등록, 배너 목록/등록/수정/삭제, 아티스트 신청 심사
+- 백엔드 API가 아직 없는 화면: 공지사항, 전시 제안 요청 (메뉴는 있지만 데이터를 불러오지 못한다)
 - 장르/스타일 관리(CRUD)는 백엔드 API를 기다리는 중이다
 - `pnpm lint`에 예전부터 남아 있는 에러가 있다(`set-state-in-effect` 등). 정리 예정
