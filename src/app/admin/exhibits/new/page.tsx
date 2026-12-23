@@ -1,10 +1,11 @@
 import { CsvUploadSection } from "@/features/exhibit-xlsx-upload/ui/xlsx-upload-section";
 import { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = {
-    title: "전시 등록",
-    description: "ARTTRIP 관리자 페이지 - 전시 CSV 일괄 등록",
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations("page.exhibitImport");
+    return { title: t("title"), description: t("description") };
+}
 
 export default function AdminExhibitsNewPage() {
     return (

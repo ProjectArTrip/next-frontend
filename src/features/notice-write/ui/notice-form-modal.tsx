@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
@@ -14,6 +15,8 @@ interface NoticeFormModalProps {
 }
 
 export function NoticeFormModal({ open, notice, onOpenChange }: NoticeFormModalProps) {
+    const t = useTranslations("notice.form");
+    const tCommon = useTranslations("common");
     const isEdit = notice !== null;
     const [title, setTitle] = useState("");
     const [content, setContent] = useState("");
@@ -59,25 +62,25 @@ export function NoticeFormModal({ open, notice, onOpenChange }: NoticeFormModalP
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-w-2xl">
                 <DialogHeader>
-                    <DialogTitle>{isEdit ? "공지 수정" : "공지 작성"}</DialogTitle>
+                    <DialogTitle>{isEdit ? t("editTitle") : t("createTitle")}</DialogTitle>
                 </DialogHeader>
 
                 <div className="flex flex-col gap-4">
                     <div className="flex flex-col gap-1.5">
-                        <label className="text-body-01-bold text-text-primary">제목</label>
+                        <label className="text-body-01-bold text-text-primary">{t("title")}</label>
                         <input
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder="제목을 입력하세요."
+                            placeholder={t("titlePlaceholder")}
                             className="w-full rounded-md border border-gray-200 px-3 py-2 text-body-01-regular outline-none focus:border-primary-300"
                         />
                     </div>
                     <div className="flex flex-col gap-1.5">
-                        <label className="text-body-01-bold text-text-primary">내용</label>
+                        <label className="text-body-01-bold text-text-primary">{t("content")}</label>
                         <textarea
                             value={content}
                             onChange={(e) => setContent(e.target.value)}
-                            placeholder="내용을 입력하세요."
+                            placeholder={t("contentPlaceholder")}
                             rows={12}
                             className="w-full resize-none rounded-md border border-gray-200 px-3 py-2 text-body-01-regular outline-none focus:border-primary-300"
                         />
@@ -87,18 +90,18 @@ export function NoticeFormModal({ open, notice, onOpenChange }: NoticeFormModalP
                 <DialogFooter className="justify-between">
                     {isEdit ? (
                         <Button variant="outline" onClick={() => setDeleteOpen(true)} disabled={remove.isPending}>
-                            삭제
+                            {tCommon("delete")}
                         </Button>
                     ) : <span />}
                     <Button variant="primary" className="text-white" onClick={handleSubmit} disabled={!canSubmit}>
-                        {isPending ? "처리 중..." : isEdit ? "수정하기" : "등록하기"}
+                        {isPending ? tCommon("processing") : isEdit ? t("edit") : t("create")}
                     </Button>
                 </DialogFooter>
 
                 <ConfirmDialog
                     open={deleteOpen}
-                    title="공지를 삭제하시겠습니까?"
-                    description="삭제된 공지는 복구할 수 없습니다."
+                    title={t("deleteTitle")}
+                    description={t("deleteDescription")}
                     confirmVariant="danger"
                     onConfirm={handleDelete}
                     onCancel={() => setDeleteOpen(false)}

@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { getFirebaseMessaging } from "@/lib/firebase";
 
 export function useFcmToken(enabled: boolean) {
+    const t = useTranslations("notification");
+
     useEffect(() => {
         if (!enabled) return;
 
@@ -25,8 +28,7 @@ export function useFcmToken(enabled: boolean) {
                 if (!token) return;
 
                 unsubscribe = onMessage(messaging, (payload) => {
-                    console.log("[FCM] foreground message:", payload);
-                    new Notification(payload.notification?.title ?? "알림", {
+                    new Notification(payload.notification?.title ?? t("defaultTitle"), {
                         body: payload.notification?.body ?? "",
                     });
                 });
@@ -38,5 +40,5 @@ export function useFcmToken(enabled: boolean) {
         register();
 
         return () => unsubscribe?.();
-    }, [enabled]);
+    }, [enabled, t]);
 }

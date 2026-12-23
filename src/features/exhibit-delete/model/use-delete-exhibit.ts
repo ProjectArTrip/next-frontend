@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { deleteExhibit } from "@/features/exhibit-delete/api/delete-exhibit";
+import { deleteExhibit } from "@/entities/exhibit/api/delete-exhibit";
 
 export function useDeleteExhibit() {
     const queryClient = useQueryClient();

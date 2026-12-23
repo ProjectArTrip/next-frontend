@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ArtistRequestBoard } from "@/widgets/artist-request-board/ui/artist-request-board";
+import { ListSkeleton } from "@/shared/ui/skeleton";
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("artistRequest.page");
@@ -17,7 +18,7 @@ export default async function AdminArtistRequestsPage() {
                 <h1 className="text-headline font-bold text-text-primary">{t("title")}</h1>
             </header>
             <section className="rounded-2xl border border-gray-50 bg-gray-0 p-8">
-                <Suspense fallback={null}>
+                <Suspense fallback={<ListSkeleton />}>
                     <ArtistRequestBoard />
                 </Suspense>
             </section>

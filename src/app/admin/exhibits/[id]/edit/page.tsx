@@ -1,12 +1,13 @@
-import { ExhibitEditSection } from "@/features/exhibit-edit/ui/exhibit-edit-section";
+import { ExhibitEditor } from "@/widgets/exhibit-editor/ui/exhibit-editor";
 import { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { toSafeAdminPath } from "@/shared/lib/safe-url";
 
-export const metadata: Metadata = {
-    title: "전시 수정",
-    description: "ARTTRIP 관리자 페이지 - 전시 정보 수정",
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations("page.exhibitEdit");
+    return { title: t("title"), description: t("description") };
+}
 
 interface PageProps {
     params: Promise<{ id: string }>;
@@ -24,7 +25,7 @@ export default async function AdminExhibitEditPage({ params, searchParams }: Pag
     return (
         <div className="p-10">
             <section className="rounded-2xl border border-gray-50 bg-gray-0 p-8">
-                <ExhibitEditSection exhibitId={exhibitId} returnUrl={toSafeAdminPath(returnUrl) ?? "/admin/exhibits"} />
+                <ExhibitEditor exhibitId={exhibitId} returnUrl={toSafeAdminPath(returnUrl) ?? "/admin/exhibits"} />
             </section>
         </div>
     )

@@ -1,20 +1,25 @@
 
 "use client";
 
+import type { ReactNode } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
+import type { useTranslations } from "next-intl";
 import type { ReviewListItem, ReviewStatus } from "@/entities/review/model/types";
-import { REVIEW_STATUS_META } from "@/features/review-list/lib/review-status-meta";
-import { ReviewActionsCell } from "@/features/review-list/ui/review-actions-cell";
+import { REVIEW_STATUS_CLASS } from "@/entities/review/lib/review-status-class";
 
 const formatDate = (value: string | null | undefined) => value?.slice(0, 10) ?? "-";
 
-export function createReviewColumns(
-    onView: (id: number) => void,
-): ColumnDef<ReviewListItem>[] {
+interface ReviewColumnsOptions {
+    t: ReturnType<typeof useTranslations<"review">>;
+    onView: (id: number) => void;
+    renderActions: (review: ReviewListItem) => ReactNode;
+}
+
+export function createReviewColumns({ t, onView, renderActions }: ReviewColumnsOptions): ColumnDef<ReviewListItem>[] {
     return [
         {
             accessorKey: "exhibitTitle",
-            header: "전시명",
+            header: t("list.columns.exhibitTitle"),
             size: 200,
             meta: { align: "left" },
             cell: ({ row }) => (
@@ -29,59 +34,59 @@ export function createReviewColumns(
         },
         {
             accessorKey: "content",
-            header: "리뷰 내용",
+            header: t("list.columns.content"),
             size: 240,
             meta: { align: "left" },
             cell: ({ getValue }) => <span className="block truncate">{getValue<string>() || "-"}</span>,
         },
         {
             accessorKey: "nickname",
-            header: "닉네임",
+            header: t("list.columns.nickname"),
             size: 120,
             meta: { align: "center" },
             cell: ({ getValue }) => getValue<string>() || "-",
         },
         {
             accessorKey: "stampIssued",
-            header: "스탬프 발급",
+            header: t("list.columns.stampIssued"),
             size: 100,
             meta: { align: "center" },
-            cell: ({ getValue }) => (getValue<boolean>() ? "발급" : "미발급"),
+            cell: ({ getValue }) => (getValue<boolean>() ? t("stamp.issued") : t("stamp.notIssued")),
         },
         {
             accessorKey: "visitDate",
-            header: "방문일",
+            header: t("list.columns.visitDate"),
             size: 120,
             meta: { align: "center" },
             cell: ({ getValue }) => formatDate(getValue<string>()),
         },
         {
             accessorKey: "createdAt",
-            header: "작성일",
+            header: t("list.columns.createdAt"),
             size: 120,
             meta: { align: "center" },
             cell: ({ getValue }) => formatDate(getValue<string>()),
         },
         {
             accessorKey: "status",
-            header: "상태",
+            header: t("list.columns.status"),
             size: 90,
             meta: { align: "center" },
             cell: ({ getValue }) => {
-                const meta = REVIEW_STATUS_META[getValue<ReviewStatus>()];
+                const status = getValue<ReviewStatus>();
                 return (
-                    <span className={`inline-flex rounded-full px-3 py-1 text-body-02-bold ${meta.className}`}>
-                        {meta.label}
+                    <span className={`inline-flex rounded-full px-3 py-1 text-body-02-bold ${REVIEW_STATUS_CLASS[status]}`}>
+                        {t(`status.${status}`)}
                     </span>
                 );
             },
         },
         {
             id: "action",
-            header: "관리",
+            header: t("list.columns.actions"),
             size: 170,
             meta: { align: "center" },
-            cell: ({ row }) => <ReviewActionsCell review={row.original} />,
+            cell: ({ row }) => renderActions(row.original),
         },
     ];
 }

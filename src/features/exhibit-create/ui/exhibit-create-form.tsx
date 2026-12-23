@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
 import { keywordsQueryOptions } from "@/entities/keyword/api/keywords-query";
 import { keywordNamesOf } from "@/entities/keyword/model/types";
-import type { ExhibitStatus } from "@/entities/exhibit/model/types";
-import type { ExhibitFormState } from "@/features/exhibit-edit/model/use-exhibit-form";
-import { isFormValid } from "@/features/exhibit-edit/model/use-exhibit-form";
+import { isFormValid, type ExhibitFormState } from "@/entities/exhibit/model/exhibit-form";
+import { EXHIBIT_STATUSES } from "@/entities/exhibit/model/types";
 import type { CreateExhibitPayload } from "@/entities/exhibit/api/create-exhibit";
 import { useCreateExhibit } from "@/features/exhibit-create/model/use-create-exhibit";
 import { domesticRegionsQueryOptions, overseasCountriesQueryOptions } from "@/entities/exhibit/api/location-query";
@@ -19,12 +19,8 @@ import { getApiErrorMessage } from "@/shared/api/error-message";
 
 const DEFAULT_URL = "https://...xn--2o2b/";
 
-const STATUS_OPTIONS: { value: ExhibitStatus; label: string }[] = [
-    { value: "UPCOMING", label: "전시 예정" },
-    { value: "ONGOING", label: "진행 중" },
-    { value: "ENDING_SOON", label: "마감 임박" },
-    { value: "FINISHED", label: "전시 종료" },
-];
+// 화면 문구가 아니라 서버에 저장되는 국가 이름이라 번역하지 않는다
+const DOMESTIC_COUNTRY = "한국";
 
 const INPUT_CLASS =
     "rounded-md border border-gray-200 px-3 py-2 text-body-02-regular outline-none focus:border-primary-300";
@@ -51,10 +47,6 @@ const INITIAL_FORM: ExhibitFormState = {
 };
 
 const DRAFT_KEY = "exhibit-create-draft";
-
-function extractErrorMessage(error: unknown): string {
-    return getApiErrorMessage(error) ?? "처리 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.";
-}
 
 function toCreatePayload(form: ExhibitFormState): CreateExhibitPayload {
     const rawStart = parseToIsoDate(form.startDate);
@@ -104,6 +96,8 @@ function isValidIsoDate(input: string): boolean {
 }
 
 export function ExhibitCreateForm() {
+    const t = useTranslations("exhibit");
+    const tCommon = useTranslations("common");
     const router = useRouter();
     const [form, setForm] = useState<ExhibitFormState>(() => {
         if (typeof window === "undefined") return INITIAL_FORM;
@@ -133,12 +127,13 @@ export function ExhibitCreateForm() {
         select: (keywords) => keywordNamesOf(keywords, "STYLE"),
     });
 
+    const statusOptions = EXHIBIT_STATUSES.map((value) => ({ value, label: t(`status.${value}`) }));
     const countryOptions = [
-        { value: undefined, label: "국가 선택" },
+        { value: undefined, label: t("form.countryPlaceholder") },
         ...countries.map((c) => ({ value: c, label: c })),
     ];
     const regionOptions = [
-        { value: undefined, label: "지역 선택" },
+        { value: undefined, label: t("form.regionPlaceholder") },
         ...regions.map((r) => ({ value: r, label: r })),
     ];
 
@@ -171,13 +166,13 @@ export function ExhibitCreateForm() {
     return (
         <form className="flex flex-col gap-8" onSubmit={handleSubmit}>
             <section className="flex flex-col gap-4">
-                <h2 className="text-body-01-bold text-text-primary">기본 정보</h2>
-                <FormField label="제목" required>
+                <h2 className="text-body-01-bold text-text-primary">{t("sections.basic")}</h2>
+                <FormField label={t("fields.title")} required>
                     <input type="text" value={form.title}
                         onChange={(e) => setField("title", e.target.value)}
                         className={INPUT_CLASS} />
                 </FormField>
-                <FormField label="설명">
+                <FormField label={t("fields.description")}>
                     <textarea value={form.description}
                         onChange={(e) => setField("description", e.target.value)}
                         rows={4} className={INPUT_CLASS} />
@@ -185,9 +180,9 @@ export function ExhibitCreateForm() {
             </section>
 
             <section className="flex flex-col gap-4">
-                <h2 className="text-body-01-bold text-text-primary">일정 및 상태</h2>
+                <h2 className="text-body-01-bold text-text-primary">{t("sections.scheduleAndStatus")}</h2>
                 <div className="grid grid-cols-2 gap-4">
-                    <FormField label="전시 시작일">
+                    <FormField label={t("form.startDate")}>
                         <input
                             type="date"
                             value={form.startDate}
@@ -202,7 +197,7 @@ export function ExhibitCreateForm() {
                             className={INPUT_CLASS}
                         />
                     </FormField>
-                    <FormField label="전시 종료일">
+                    <FormField label={t("form.endDate")}>
                         <input
                             type="date"
                             value={form.endDate}
@@ -218,10 +213,10 @@ export function ExhibitCreateForm() {
                         />
                     </FormField>
                 </div>
-                <FormField label="상태" required>
+                <FormField label={t("fields.status")} required>
                     <FilterDropdown
-                        placeholder="상태 선택"
-                        options={STATUS_OPTIONS}
+                        placeholder={t("form.statusPlaceholder")}
+                        options={statusOptions}
                         value={form.status}
                         onChange={(v) => { if (v) setField("status", v); }}
                         className="w-full"
@@ -230,8 +225,8 @@ export function ExhibitCreateForm() {
             </section>
 
             <section className="flex flex-col gap-4">
-                <h2 className="text-body-01-bold text-text-primary">장소</h2>
-                <FormField label="전시관명" required>
+                <h2 className="text-body-01-bold text-text-primary">{t("sections.location")}</h2>
+                <FormField label={t("fields.hallName")} required>
                     <input type="text" value={form.exhibitHallName}
                         onChange={(e) => setField("exhibitHallName", e.target.value)}
                         className={INPUT_CLASS} />
@@ -246,27 +241,27 @@ export function ExhibitCreateForm() {
                             setForm((prev) => ({
                                 ...prev,
                                 isDomestic: domestic,
-                                country: domestic ? "한국" : "",
+                                country: domestic ? DOMESTIC_COUNTRY : "",
                                 region: domestic ? prev.region : "",
                             }));
                         }}
                         className="h-4 w-4"
                     />
-                    <span>국내 전시</span>
+                    <span>{t("form.isDomestic")}</span>
                 </label>
 
                 <div className="grid grid-cols-2 gap-4">
-                    <FormField label="국가" required>
+                    <FormField label={t("fields.country")} required>
                         {form.isDomestic ? (
                             <input
                                 type="text"
-                                value="한국"
+                                value={DOMESTIC_COUNTRY}
                                 disabled
                                 className={`${INPUT_CLASS} bg-gray-50 text-text-secondary`}
                             />
                         ) : (
                             <FilterDropdown
-                                placeholder="국가 선택"
+                                placeholder={t("form.countryPlaceholder")}
                                 options={countryOptions}
                                 value={form.country || undefined}
                                 onChange={(v) => setField("country", v ?? "")}
@@ -274,10 +269,10 @@ export function ExhibitCreateForm() {
                             />
                         )}
                     </FormField>
-                    <FormField label="지역">
+                    <FormField label={t("fields.region")}>
                         {form.isDomestic ? (
                             <FilterDropdown
-                                placeholder="지역 선택"
+                                placeholder={t("form.regionPlaceholder")}
                                 options={regionOptions}
                                 value={form.region || undefined}
                                 onChange={(v) => setField("region", v ?? "")}
@@ -288,26 +283,26 @@ export function ExhibitCreateForm() {
                                 type="text"
                                 value={form.region}
                                 onChange={(e) => setField("region", e.target.value)}
-                                placeholder="지역 입력"
+                                placeholder={t("form.regionInputPlaceholder")}
                                 className={INPUT_CLASS}
                             />
                         )}
                     </FormField>
                 </div>
 
-                <FormField label="주소">
+                <FormField label={t("fields.address")}>
                     <input type="text" value={form.address}
                         onChange={(e) => setField("address", e.target.value)}
                         className={INPUT_CLASS} />
                 </FormField>
                 <div className="grid grid-cols-2 gap-4">
-                    <FormField label="위도" required>
+                    <FormField label={t("fields.latitude")} required>
                         <input type="text" inputMode="decimal" value={form.latitude}
                             onChange={(e) => setField("latitude", e.target.value)}
                             placeholder="37.5665"
                             className={INPUT_CLASS} />
                     </FormField>
-                    <FormField label="경도" required>
+                    <FormField label={t("fields.longitude")} required>
                         <input type="text" inputMode="decimal" value={form.longitude}
                             onChange={(e) => setField("longitude", e.target.value)}
                             placeholder="126.9780"
@@ -317,15 +312,15 @@ export function ExhibitCreateForm() {
             </section>
 
             <section className="flex flex-col gap-4">
-                <h2 className="text-body-01-bold text-text-primary">미디어</h2>
+                <h2 className="text-body-01-bold text-text-primary">{t("sections.media")}</h2>
                 <div className="grid grid-cols-2 gap-4">
-                    <FormField label="포스터 URL">
+                    <FormField label={t("fields.posterUrl")}>
                         <input type="url" value={form.posterUrl}
                             onChange={(e) => setField("posterUrl", e.target.value)}
                             placeholder="https://..."
                             className={INPUT_CLASS} />
                     </FormField>
-                    <FormField label="예약 링크">
+                    <FormField label={t("fields.ticketUrl")}>
                         <input type="url" value={form.ticketUrl}
                             onChange={(e) => setField("ticketUrl", e.target.value)}
                             placeholder="https://..."
@@ -334,40 +329,40 @@ export function ExhibitCreateForm() {
                 </div>
             </section>
             <section className="flex flex-col gap-4">
-                <h2 className="text-body-01-bold text-text-primary">운영 정보</h2>
-                <FormField label="전화번호">
+                <h2 className="text-body-01-bold text-text-primary">{t("sections.operation")}</h2>
+                <FormField label={t("fields.phone")}>
                     <input type="text" value={form.phone}
                         onChange={(e) => setField("phone", e.target.value)}
                         className={INPUT_CLASS} />
                 </FormField>
-                <FormField label="영업시간">
+                <FormField label={t("fields.openingHours")}>
                     <textarea
                         value={form.openingHours}
                         onChange={(e) => setField("openingHours", e.target.value)}
                         rows={3}
-                        placeholder={"월 - 금 10:00 - 19:00 \n토-일 10:00 - 18:00"}
+                        placeholder={t("form.createOpeningHoursPlaceholder")}
                         className={INPUT_CLASS}
                     />
                 </FormField>
             </section>
 
             <section className="flex flex-col gap-4">
-                <h2 className="text-body-01-bold text-text-primary">분류</h2>
+                <h2 className="text-body-01-bold text-text-primary">{t("sections.category")}</h2>
                 <div className="grid grid-cols-2 gap-4">
-                    <FormField label="장르">
+                    <FormField label={t("fields.genres")}>
                         <MultiSelectChips
                             options={genreNames}
                             value={form.genres}
                             onChange={(next) => setField("genres", next)}
-                            placeholder="장르 선택"
+                            placeholder={t("form.genresPlaceholder")}
                         />
                     </FormField>
-                    <FormField label="스타일">
+                    <FormField label={t("fields.styles")}>
                         <MultiSelectChips
                             options={styleNames}
                             value={form.styles}
                             onChange={(next) => setField("styles", next)}
-                            placeholder="스타일 선택"
+                            placeholder={t("form.stylesPlaceholder")}
                         />
                     </FormField>
                 </div>
@@ -375,7 +370,7 @@ export function ExhibitCreateForm() {
 
             {createMutation.isError && (
                 <p className="text-body-02-regular text-red-500">
-                    {extractErrorMessage(createMutation.error)}
+                    {getApiErrorMessage(createMutation.error) ?? t("form.submitFailed")}
                 </p>
             )}
 
@@ -386,22 +381,22 @@ export function ExhibitCreateForm() {
                     disabled={isSubmitting}
                     className="rounded-md border border-gray-200 px-5 py-2 text-body-02-regular text-text-primary hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                    취소
+                    {tCommon("cancel")}
                 </button>
                 <button
                     type="submit"
                     disabled={!valid || isSubmitting}
                     className="rounded-md bg-primary-300 px-5 py-2 text-body-02-regular text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                    {isSubmitting ? "등록 중..." : "등록"}
+                    {isSubmitting ? tCommon("registering") : tCommon("register")}
                 </button>
             </div>
 
             <ConfirmDialog
                 open={cancelOpen}
-                title="작성 중인 내용이 사라집니다"
-                description="저장하지 않고 목록으로 돌아가시겠습니까?"
-                confirmLabel="나가기"
+                title={t("form.leaveTitle")}
+                description={t("form.leaveDescription")}
+                confirmLabel={t("form.leaveConfirm")}
                 onConfirm={() => router.push("/admin/exhibits")}
                 onCancel={() => setCancelOpen(false)}
             />

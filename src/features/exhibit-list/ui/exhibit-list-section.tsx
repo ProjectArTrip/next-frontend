@@ -5,22 +5,34 @@ import { hasActiveFilters, useExhibitListQuery } from "@/features/exhibit-list/m
 import { ExhibitListTable } from "@/features/exhibit-list/ui/exhibit-list-table";
 import { Pagination } from "@/shared/ui/pagination";
 import { ExhibitFilterBar } from "@/features/exhibit-list/ui/exhibit-filter-bar";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { RowSelectionState } from "@tanstack/react-table";
-import { BulkDeleteConfirmDialog } from "@/features/exhibit-delete/ui/bulk-delete-confirm-dialog";
 import { PAGE_SIZE_ALL, PAGE_SIZE_OPTIONS, PageSize } from "@/features/exhibit-list/lib/page-size-options";
 import { PageSizeSelector } from "@/shared/ui/page-size-selector";
+import { ListSkeleton } from "@/shared/ui/skeleton";
 import Link from "next/link";
-import { ExhibitDetailModal } from "@/features/exhibit-detail/ui/exhibit-detail-modal";
+import type { ExhibitListItem } from "@/entities/exhibit/model/types";
 import { CloudDownload, FileSpreadsheet, PlusCircle } from "lucide-react";
 
-export function ExhibitListSection() {
+interface ExhibitListSectionProps {
+    onTitleClick: (id: number) => void;
+    renderActions: (exhibit: ExhibitListItem) => ReactNode;
+    renderBulkDeleteDialog: (props: {
+        exhibitIds: number[];
+        open: boolean;
+        onOpenChange: (open: boolean) => void;
+        onSuccess: () => void;
+    }) => ReactNode;
+}
 
+export function ExhibitListSection({ onTitleClick, renderActions, renderBulkDeleteDialog }: ExhibitListSectionProps) {
+    const t = useTranslations("exhibit.list");
+    const tCommon = useTranslations("common");
     const { query, filters, setPage, setSort, setPageSize } = useExhibitListQuery();
     const { data, isLoading, isError, error, isFetching } = useExhibits(query);
     const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
     const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
-    const [detailId, setDetailId] = useState<number | null>(null);
 
     const items = data?.items ?? [];
     const isEmpty = items.length === 0;
@@ -32,13 +44,13 @@ export function ExhibitListSection() {
         .map(([id]) => Number(id));
 
     if (isLoading) {
-        return <TableSkeleton />;
+        return <ListSkeleton />;
     }
 
     if (isError) {
         return (
             <p className="text-body-01-regular text-red-500">
-                에러: {error.message}
+                {tCommon("errorMessage", { message: error.message })}
             </p>
         );
     }
@@ -55,32 +67,33 @@ export function ExhibitListSection() {
                             onClick={() => setBulkDeleteOpen(true)}
                             className="rounded-md border border-gray-200 px-3 py-1.5 text-body-02-regular text-text-primary hover:bg-gray-50"
                         >
-                            선택 삭제 ({selectedIds.length})
+                            {tCommon("deleteSelected", { count: selectedIds.length })}
                         </button>
                     )}
                 </div>
                 <div className="flex items-center gap-2">
                     <span className="text-body-03-regular text-text-secondary">
-                        총 {totalElements}건
+                        {tCommon("totalCount", { count: totalElements })}
                     </span>
                     <PageSizeSelector
                         value={query.size}
                         options={PAGE_SIZE_OPTIONS}
                         onChange={(s) => setPageSize(s as PageSize)}
-                        formatLabel={(s) => s === PAGE_SIZE_ALL ? "전체 보기" : `${s}개씩 보기`}
+                        formatLabel={(s) => s === PAGE_SIZE_ALL ? tCommon("pageSizeAll") : tCommon("pageSize", { size: s })}
                     />
                     <Link
                         href="/admin/exhibits/opendata"
                         className="flex items-center justify-center rounded-md border border-gray-200 p-2 hover:bg-gray-50"
-                        title="공공 데이터 가져오기"
-                        aria-label="공공 데이터 가져오기"
+                        title={t("openData")}
+                        aria-label={t("openData")}
                     >
                         <CloudDownload className="h-4 w-4 text-text-secondary" />
                     </Link>
                     <Link
                         href="/admin/exhibits/new"
                         className="flex items-center justify-center rounded-md border border-gray-200 p-2 hover:bg-gray-50"
-                        title="엑셀 일괄 업로드"
+                        title={t("xlsxUpload")}
+                        aria-label={t("xlsxUpload")}
                     >
                         <FileSpreadsheet className="h-4 w-4 text-text-secondary" />
                     </Link>
@@ -89,7 +102,7 @@ export function ExhibitListSection() {
                         className="flex items-center gap-1.5 rounded-md bg-primary-300 px-4 py-2 text-body-02-regular text-white hover:opacity-90"
                     >
                         <PlusCircle className="h-4 w-4" />
-                        전시 등록
+                        {t("create")}
                     </Link>
                 </div>
             </div>
@@ -106,7 +119,8 @@ export function ExhibitListSection() {
                             onSortChange={setSort}
                             rowSelection={rowSelection}
                             onRowSelectionChange={setRowSelection}
-                            onTitleClick={(id) => setDetailId(id)}
+                            onTitleClick={onTitleClick}
+                            renderActions={renderActions}
                         />
                         {query.size !== PAGE_SIZE_ALL && (
                             <Pagination
@@ -119,17 +133,12 @@ export function ExhibitListSection() {
                 )}
             </div>
 
-            <BulkDeleteConfirmDialog
-                exhibitIds={selectedIds}
-                open={bulkDeleteOpen}
-                onOpenChange={setBulkDeleteOpen}
-                onSuccess={() => setRowSelection({})}
-            />
-            <ExhibitDetailModal
-                exhibitId={detailId}
-                open={detailId !== null}
-                onClose={() => setDetailId(null)}
-            />
+            {renderBulkDeleteDialog({
+                exhibitIds: selectedIds,
+                open: bulkDeleteOpen,
+                onOpenChange: setBulkDeleteOpen,
+                onSuccess: () => setRowSelection({}),
+            })}
         </div>
     );
 }
@@ -139,21 +148,12 @@ interface EmptyStateProps {
 }
 
 function EmptyState({ filtered }: EmptyStateProps) {
-    const message = filtered ? "해당 조건에 일치하는 전시가 없습니다." : "등록된 전시가 없습니다.";
+    const t = useTranslations("exhibit.list");
+    const message = filtered ? t("emptyFiltered") : t("empty");
 
     return (
         <p className="py-12 text-center text-body-01-regular text-text-secondary">
             {message}
         </p>
-    );
-}
-
-function TableSkeleton() {
-    return (
-        <div className="flex flex-col gap-3">
-            {Array.from({ length: 5 }).map((_, index) => (
-                <div key={index} className="h-12 animate-pulse bg-gray-50" />
-            ))}
-        </div>
     );
 }

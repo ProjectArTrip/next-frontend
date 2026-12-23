@@ -1,29 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { useReviews } from "@/features/review-list/model/use-reviews";
 import { hasActiveFilters, useReviewListQuery } from "@/features/review-list/model/use-review-list-query";
 import { ReviewFilterBar } from "@/features/review-list/ui/review-filter-bar";
 import { ReviewListTable } from "@/features/review-list/ui/review-list-table";
-import { ReviewDetailModal } from "@/features/review-detail/ui/review-detail-modal";
 import { PageSizeSelector } from "@/shared/ui/page-size-selector";
 import { Pagination } from "@/shared/ui/pagination";
+import { ListSkeleton } from "@/shared/ui/skeleton";
 import { REVIEW_PAGE_SIZE_OPTIONS } from "@/features/review-list/lib/page-size-options";
 import type { ReviewPageSize } from "@/features/review-list/lib/page-size-options";
+import type { ReviewListItem } from "@/entities/review/model/types";
 
-export function ReviewListSection() {
+interface ReviewListSectionProps {
+    onView: (id: number) => void;
+    renderActions: (review: ReviewListItem) => ReactNode;
+}
+
+export function ReviewListSection({ onView, renderActions }: ReviewListSectionProps) {
+    const t = useTranslations("common");
     const { query, filters, setPage, setSort, setPageSize } = useReviewListQuery();
     const { data, isLoading, isError, error, isFetching } = useReviews(query);
-    const [detailId, setDetailId] = useState<number | null>(null);
 
     const items = data?.items ?? [];
     const isEmpty = items.length === 0;
     const filtered = hasActiveFilters(filters);
     const totalElements = data?.totalElements ?? 0;
 
-    if (isLoading) return <TableSkeleton />;
+    if (isLoading) return <ListSkeleton />;
     if (isError) {
-        return <p className="text-body-01-regular text-red-500">에러: {error.message}</p>;
+        return <p className="text-body-01-regular text-red-500">{t("errorMessage", { message: error.message })}</p>;
     }
 
     return (
@@ -31,7 +38,7 @@ export function ReviewListSection() {
             <ReviewFilterBar />
 
             <div className="flex items-center justify-between gap-3">
-                <span className="text-body-03-regular text-text-secondary">총 {totalElements}건</span>
+                <span className="text-body-03-regular text-text-secondary">{t("totalCount", { count: totalElements })}</span>
                 <PageSizeSelector
                     value={query.size}
                     options={REVIEW_PAGE_SIZE_OPTIONS}
@@ -49,7 +56,8 @@ export function ReviewListSection() {
                             sort={query.sort}
                             direction={query.direction}
                             onSortChange={setSort}
-                            onView={setDetailId}
+                            onView={onView}
+                            renderActions={renderActions}
                         />
                         <Pagination
                             currentPage={(data?.page ?? 0) + 1}
@@ -59,26 +67,16 @@ export function ReviewListSection() {
                     </>
                 )}
             </div>
-
-            <ReviewDetailModal reviewId={detailId} open={detailId !== null} onClose={() => setDetailId(null)} />
         </div>
     );
 }
 
 function EmptyState({ filtered }: { filtered: boolean }) {
+    const t = useTranslations("review.list");
+
     return (
         <p className="py-12 text-center text-body-01-regular text-text-secondary">
-            {filtered ? "해당 조건에 일치하는 리뷰가 없습니다." : "등록된 리뷰가 없습니다."}
+            {filtered ? t("emptyFiltered") : t("empty")}
         </p>
-    );
-}
-
-function TableSkeleton() {
-    return (
-        <div className="flex flex-col gap-3">
-            {Array.from({ length: 5 }).map((_, i) => (
-                <div key={i} className="h-12 animate-pulse bg-gray-50" />
-            ))}
-        </div>
     );
 }

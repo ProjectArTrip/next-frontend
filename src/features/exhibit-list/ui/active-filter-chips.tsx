@@ -1,15 +1,8 @@
 "use client";
 
-import { ExhibitStatus } from "@/entities/exhibit/model/types";
+import { useTranslations } from "next-intl";
 import { ExhibitListFilters } from "@/features/exhibit-list/model/use-exhibit-list-query";
 import { X } from "lucide-react";
-
-const STATUS_LABELS: Record<ExhibitStatus, string> = {
-    UPCOMING: "예정",
-    ONGOING: "진행 중",
-    ENDING_SOON: "마감 임박",
-    FINISHED: "종료"
-};
 
 interface ChipDef {
     key: keyof ExhibitListFilters;
@@ -17,15 +10,18 @@ interface ChipDef {
     value?: string;
 }
 
-const collectChips = (filters: ExhibitListFilters): ChipDef[] => {
+const collectChips = (
+    filters: ExhibitListFilters,
+    t: ReturnType<typeof useTranslations<"exhibit.filter">>,
+): ChipDef[] => {
     const chips: ChipDef[] = [];
-    if (filters.keyword) chips.push({ key: "keyword", label: `검색: ${filters.keyword}` });
-    filters.status.forEach((s) => chips.push({ key: "status", value: s, label: STATUS_LABELS[s] }));
-    if (filters.country) chips.push({ key: "country", label: `국가: ${filters.country}` });
-    if (filters.region) chips.push({ key: "region", label: `지역: ${filters.region}` });
+    if (filters.keyword) chips.push({ key: "keyword", label: t("chips.keyword", { value: filters.keyword }) });
+    filters.status.forEach((s) => chips.push({ key: "status", value: s, label: t(`status.${s}`) }));
+    if (filters.country) chips.push({ key: "country", label: t("chips.country", { value: filters.country }) });
+    if (filters.region) chips.push({ key: "region", label: t("chips.region", { value: filters.region }) });
     filters.genre.forEach((g) => chips.push({ key: "genre", value: g, label: g }));
-    if (filters.startDate) chips.push({ key: "startDate", label: `시작: ${filters.startDate}` });
-    if (filters.endDate) chips.push({ key: "endDate", label: `종료: ${filters.endDate}` });
+    if (filters.startDate) chips.push({ key: "startDate", label: t("chips.startDate", { value: filters.startDate }) });
+    if (filters.endDate) chips.push({ key: "endDate", label: t("chips.endDate", { value: filters.endDate }) });
     return chips;
 };
 
@@ -36,7 +32,9 @@ interface ActiveFilterChipsProps {
 }
 
 export function ActiveFilterChips({ filters, onRemove, onReset }: ActiveFilterChipsProps) {
-    const chips = collectChips(filters);
+    const t = useTranslations("exhibit.filter");
+    const tCommon = useTranslations("common");
+    const chips = collectChips(filters, t);
     if (chips.length === 0) return null;
 
     return (
@@ -57,7 +55,7 @@ export function ActiveFilterChips({ filters, onRemove, onReset }: ActiveFilterCh
                 onClick={onReset}
                 className="text-body-03-regular text-gray-500 underline underline-offset-2 hover:text-gray-800"
             >
-                초기화
+                {tCommon("reset")}
             </button>
         </div>
     );

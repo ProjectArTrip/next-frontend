@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import type { NoticeListItem } from "@/entities/notice/model/types";
 import { Button } from "@/shared/ui/button";
 
@@ -12,14 +13,16 @@ interface NoticeListTableProps {
 const formatDate = (v: string) => v?.slice(0, 10) ?? "-";
 
 export function NoticeListTable({ notices, startNo, onEdit }: NoticeListTableProps) {
+    const t = useTranslations("notice.list");
+
     return (
         <table className="w-full border-collapse">
             <thead>
                 <tr className="border-b border-gray-100 text-body-02-regular text-text-secondary">
                     <th className="w-20 px-4 py-3 text-left font-medium">NO</th>
-                    <th className="px-4 py-3 text-left font-medium">제목</th>
-                    <th className="w-40 px-4 py-3 text-left font-medium">등록일</th>
-                    <th className="w-36 px-4 py-3 text-center font-medium">관리</th>
+                    <th className="px-4 py-3 text-left font-medium">{t("columns.title")}</th>
+                    <th className="w-40 px-4 py-3 text-left font-medium">{t("columns.createdAt")}</th>
+                    <th className="w-36 px-4 py-3 text-center font-medium">{t("columns.actions")}</th>
                 </tr>
             </thead>
             <tbody>
@@ -31,7 +34,7 @@ export function NoticeListTable({ notices, startNo, onEdit }: NoticeListTablePro
                         <td className="px-4 py-4 text-center">
                             <Button size="sm" variant="primary" className="text-white" onClick={() =>
                                 onEdit(notice)}>
-                                공지 수정
+                                {t("edit")}
                             </Button>
                         </td>
                     </tr>

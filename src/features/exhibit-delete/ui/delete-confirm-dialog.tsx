@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl";
 import {
     Dialog,
     DialogContent,
@@ -9,7 +10,7 @@ import {
     DialogTitle,
 } from "@/shared/ui/dialog"
 import { Button } from "@/shared/ui/button"
-import { useDeleteExhibit } from "@/features/exhibit-list/model/use-delete-exhibit"
+import { useDeleteExhibit } from "@/features/exhibit-delete/model/use-delete-exhibit"
 
 interface DeleteConfirmDialogProps {
     exhibitId: number;
@@ -24,6 +25,8 @@ export function DeleteConfirmDialog({
     open,
     onOpenChange,
 }: DeleteConfirmDialogProps) {
+    const t = useTranslations("exhibit.delete");
+    const tCommon = useTranslations("common");
     const { mutate, isPending } = useDeleteExhibit();
 
     const handleConfirm = () => {
@@ -36,10 +39,9 @@ export function DeleteConfirmDialog({
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>전시를 삭제하시겠습니까?</DialogTitle>
+                    <DialogTitle>{t("title")}</DialogTitle>
                     <DialogDescription>
-                        &ldquo;{exhibitTitle}&rdquo; 전시가 목록에서 즉시 제거됩니다. 
-                        이 작업은 다시 되돌릴 수 없습니다.
+                        {t("description", { title: exhibitTitle })}
                     </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
@@ -48,14 +50,14 @@ export function DeleteConfirmDialog({
                         onClick={() => onOpenChange(false)}
                         disabled={isPending}
                     >
-                        취소
+                        {tCommon("cancel")}
                     </Button>
                     <Button 
                     variant="primary"
                     onClick={handleConfirm}
                     disabled={isPending}
                     >
-                        {isPending ? "삭제 중..." : "삭제"}
+                        {isPending ? tCommon("deleting") : tCommon("delete")}
                     </Button>
                 </DialogFooter>
             </DialogContent>

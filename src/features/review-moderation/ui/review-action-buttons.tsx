@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { RejectReviewDialog } from "@/features/review-moderation/ui/reject-review-dialog";
@@ -13,6 +14,8 @@ interface ReviewActionButtonsProps {
 }
 
 export function ReviewActionButtons({ review, onDone }: ReviewActionButtonsProps) {
+    const t = useTranslations("review.actions");
+    const tCommon = useTranslations("common");
     const [rejectOpen, setRejectOpen] = useState(false);
     const [deleteOpen, setDeleteOpen] = useState(false);
     const approve = useApproveReview();
@@ -31,18 +34,18 @@ export function ReviewActionButtons({ review, onDone }: ReviewActionButtonsProps
         <div className="flex items-center justify-center gap-1.5">
             {review.status === "PENDING" ? (
                 <>
-                    <Button size="sm" variant="primary" onClick={handleApprove} disabled={approve.isPending}>승인</Button>
-                    <Button size="sm" variant="outline" onClick={() => setRejectOpen(true)}>반려</Button>
+                    <Button size="sm" variant="primary" onClick={handleApprove} disabled={approve.isPending}>{t("approve")}</Button>
+                    <Button size="sm" variant="outline" onClick={() => setRejectOpen(true)}>{t("reject")}</Button>
                 </>
             ) : (
-                <Button size="sm" variant="outline" onClick={() => setDeleteOpen(true)}>삭제</Button>
+                <Button size="sm" variant="outline" onClick={() => setDeleteOpen(true)}>{tCommon("delete")}</Button>
             )}
 
             <RejectReviewDialog reviewId={review.reviewId} open={rejectOpen} onOpenChange={setRejectOpen} onSuccess={onDone} />
             <ConfirmDialog
                 open={deleteOpen}
-                title="리뷰를 삭제하시겠습니까?"
-                description="삭제된 리뷰는 복구할 수 없으며 작성자에게 리뷰 삭제 알림이 발송됩니다."
+                title={t("deleteTitle")}
+                description={t("deleteDescription")}
                 confirmVariant="danger"
                 onConfirm={handleDelete}
                 onCancel={() => setDeleteOpen(false)}

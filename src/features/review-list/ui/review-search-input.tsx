@@ -1,6 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface ReviewSearchInputProps {
     value: string;
@@ -9,6 +10,8 @@ interface ReviewSearchInputProps {
 }
 
 export function ReviewSearchInput({ value, onChange, onSubmit }: ReviewSearchInputProps) {
+    const t = useTranslations("review.list");
+
     return (
         <form
             onSubmit={(event) => {
@@ -23,7 +26,7 @@ export function ReviewSearchInput({ value, onChange, onSubmit }: ReviewSearchInp
                     type="text"
                     value={value}
                     onChange={(event) => onChange(event.target.value)}
-                    placeholder="전시명 또는 닉네임 검색"
+                    placeholder={t("searchPlaceholder")}
                     className="w-full rounded-md border border-gray-200 bg-white py-2.5 pl-10 pr-3 text-body-02-regular outline-none focus:border-primary-300"
                 />
             </div>
