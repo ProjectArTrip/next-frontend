@@ -2,16 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { ExhibitListItem } from "@/entities/exhibit/model/types";
 import { DeleteConfirmDialog } from "@/features/exhibit-delete/ui/delete-confirm-dialog";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Button } from "@/shared/ui/button";
 
-interface ExhibitActionsCellProps {
+interface ExhibitRowActionsProps {
     exhibit: ExhibitListItem;
 }
 
-export function ExhibitActionsCell({ exhibit }: ExhibitActionsCellProps) {
+export function ExhibitRowActions({ exhibit }: ExhibitRowActionsProps) {
+    const t = useTranslations("common");
     const [deleteOpen, setDeleteOpen] = useState(false);
     const pathname = usePathname();
     const searchParams = useSearchParams();
@@ -20,10 +22,10 @@ export function ExhibitActionsCell({ exhibit }: ExhibitActionsCellProps) {
     return (
         <div className="flex justify-center gap-1.5">
             <Button asChild size="sm" variant="outline">
-                <Link href={`/admin/exhibits/${exhibit.exhibitId}/edit?returnUrl=${returnUrl}`}>수정</Link>
+                <Link href={`/admin/exhibits/${exhibit.exhibitId}/edit?returnUrl=${returnUrl}`}>{t("edit")}</Link>
             </Button>
             <Button size="sm" variant="outline" onClick={() => setDeleteOpen(true)}>
-                삭제
+                {t("delete")}
             </Button>
 
             <DeleteConfirmDialog

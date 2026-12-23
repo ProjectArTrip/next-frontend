@@ -49,3 +49,4 @@ docs/
 .cursorrules
 *.pem
 firebase-messaging-sw.js
+.serena

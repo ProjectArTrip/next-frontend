@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { cn } from "@/shared/lib/cn";
-import { ADMIN_NAV_ITEMS } from "../model/nav-items";
+import { ADMIN_NAV_ITEMS } from "@/widgets/admin-sidebar/model/nav-items";
 
 export function AdminSidebar() {
     const pathname = usePathname();

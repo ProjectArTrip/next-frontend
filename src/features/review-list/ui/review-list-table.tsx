@@ -1,7 +1,8 @@
 "use client";
 
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import type { ReviewListItem, ReviewSortField } from "@/entities/review/model/types";
 import type { SortDirection } from "@/shared/api/types";
@@ -13,6 +14,7 @@ interface ReviewListTableProps {
     direction: SortDirection;
     onSortChange: (sort: ReviewSortField, direction: SortDirection) => void;
     onView: (id: number) => void;
+    renderActions: (review: ReviewListItem) => ReactNode;
 }
 
 const ALIGN_CLASS = {
@@ -26,8 +28,19 @@ const SORTABLE_FIELDS: Record<string, ReviewSortField> = {
     createdAt: "createdAt",
 };
 
-export function ReviewListTable({ reviews, sort, direction, onSortChange, onView }: ReviewListTableProps) {
-    const columns = useMemo(() => createReviewColumns(onView), [onView]);
+export function ReviewListTable({
+    reviews,
+    sort,
+    direction,
+    onSortChange,
+    onView,
+    renderActions,
+}: ReviewListTableProps) {
+    const t = useTranslations("review");
+    const columns = useMemo(
+        () => createReviewColumns({ t, onView, renderActions }),
+        [t, onView, renderActions],
+    );
 
     // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table은 아직 React Compiler와 호환되는 대체 API가 없다
     const table = useReactTable({

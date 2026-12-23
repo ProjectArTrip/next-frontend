@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { PlusCircle } from "lucide-react";
 import { useCurations } from "@/features/curation-list/model/use-curations";
@@ -11,11 +12,14 @@ import { CurationListTable } from "@/features/curation-list/ui/curation-list-tab
 import { PageSizeSelector } from "@/shared/ui/page-size-selector";
 import { Pagination } from "@/shared/ui/pagination";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
+import { ListSkeleton } from "@/shared/ui/skeleton";
 import type { CurationListItem } from "@/entities/curation/model/types";
 
 const PAGE_SIZE_OPTIONS = [10, 50, 100];
 
 export function CurationListSection() {
+    const t = useTranslations("curation.list");
+    const tCommon = useTranslations("common");
     const { query, filters, setPage, setPageSize } = useCurationListQuery();
     const { data, isLoading, isError, error, isFetching } = useCurations(query);
     const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
@@ -57,8 +61,8 @@ export function CurationListSection() {
         deleteOne.mutate(deleteTarget.curationId, { onSuccess: () => setDeleteTarget(null) });
     };
 
-    if (isLoading) return <TableSkeleton />;
-    if (isError) return <p className="text-body-01-regular text-red-500">에러: {error.message}</p>;
+    if (isLoading) return <ListSkeleton />;
+    if (isError) return <p className="text-body-01-regular text-red-500">{tCommon("errorMessage", { message: error.message })}</p>;
 
     return (
         <div className="flex flex-col gap-4">
@@ -69,17 +73,17 @@ export function CurationListSection() {
                     {selectedIds.size > 0 && (
                         <button type="button" onClick={() => setBulkDeleteOpen(true)}
                             className="rounded-md border border-gray-200 px-3 py-1.5 text-body-02-regular text-text-primary hover:bg-gray-50">
-                            선택 삭제 ({selectedIds.size})
+                            {tCommon("deleteSelected", { count: selectedIds.size })}
                         </button>
                     )}
                 </div>
                 <div className="flex items-center gap-2">
-                    <span className="text-body-03-regular text-text-secondary">총 {totalElements}건</span>
+                    <span className="text-body-03-regular text-text-secondary">{tCommon("totalCount", { count: totalElements })}</span>
                     <PageSizeSelector value={query.size} options={PAGE_SIZE_OPTIONS} onChange={setPageSize} />
                     <Link href="/admin/curations/create" prefetch={false}
                         className="flex items-center gap-1.5 rounded-md bg-primary-300 px-4 py-2 text-body-02-regular text-white hover:opacity-90">
                         <PlusCircle className="h-4 w-4" />
-                        큐레이션 등록
+                        {t("create")}
                     </Link>
                 </div>
             </div>
@@ -87,7 +91,7 @@ export function CurationListSection() {
             <div className={isFetching ? "opacity-60 transition-opacity" : ""}>
                 {isEmpty ? (
                     <p className="py-12 text-center text-body-01-regular text-text-secondary">
-                        {filtered ? "해당 조건에 일치하는 큐레이션이 없습니다." : "등록된 큐레이션이 없습니다."}
+                        {filtered ? t("emptyFiltered") : t("empty")}
                     </p>
                 ) : (
                     <>
@@ -110,30 +114,20 @@ export function CurationListSection() {
 
             <ConfirmDialog
                 open={bulkDeleteOpen}
-                title="선택한 큐레이션을 삭제하시겠습니까?"
-                description={`선택한 ${selectedIds.size}개가 삭제됩니다. 되돌릴 수 없습니다.`}
+                title={t("bulkDeleteTitle")}
+                description={t("bulkDeleteDescription", { count: selectedIds.size })}
                 confirmVariant="danger"
                 onConfirm={handleBulkDelete}
                 onCancel={() => setBulkDeleteOpen(false)}
             />
             <ConfirmDialog
                 open={deleteTarget !== null}
-                title="큐레이션을 삭제하시겠습니까?"
-                description={deleteTarget ? `"${deleteTarget.title}" 큐레이션이 삭제됩니다.` : ""}
+                title={t("deleteTitle")}
+                description={deleteTarget ? t("deleteDescription", { title: deleteTarget.title }) : ""}
                 confirmVariant="danger"
                 onConfirm={handleDeleteOne}
                 onCancel={() => setDeleteTarget(null)}
             />
-        </div>
-    );
-}
-
-function TableSkeleton() {
-    return (
-        <div className="flex flex-col gap-3">
-            {Array.from({ length: 5 }).map((_, i) => (
-                <div key={i} className="h-12 animate-pulse bg-gray-50" />
-            ))}
         </div>
     );
 }

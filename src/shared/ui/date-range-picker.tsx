@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Calendar } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { DayPicker, type DateRange } from "react-day-picker";
 import "react-day-picker/style.css";
 
@@ -26,14 +27,15 @@ const toISODate = (date: Date | undefined): string | undefined => {
     return `${year}-${month}-${day}`;
 };
 
-const formatLabel = (start: string | undefined, end: string | undefined): string => {
-    if (!start && !end) return "기간 선택";
+const formatLabel = (start: string | undefined, end: string | undefined): string | null => {
+    if (!start && !end) return null;
     if (start && end) return `${start} ~ ${end}`;
     if (start) return `${start} ~`;
     return `~ ${end}`;
 }
 
 export function DateRangePicker({ startDate, endDate, onChange }: DateRangePickerProps) {
+    const t = useTranslations("common");
     const [open, setOpen] = useState(false);
     const rootRef = useRef<HTMLDivElement>(null);
 
@@ -66,7 +68,7 @@ export function DateRangePicker({ startDate, endDate, onChange }: DateRangePicke
                 className="flex items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 text-body-02-regular hover:bg-gray-50"
             >
                 <Calendar className="h-4 w-4" />
-                <span>{formatLabel(startDate, endDate)}</span>
+                <span>{formatLabel(startDate, endDate) ?? t("selectPeriod")}</span>
             </button>
             {open && (
                 <div

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
+import { ListSkeleton } from "@/shared/ui/skeleton";
 import { getApiErrorMessage } from "@/shared/api/error-message";
 import { saveBlob } from "@/shared/lib/save-blob";
 import { exhibitDraftSchema, type ExhibitImportError } from "@/entities/exhibit/model/types";
@@ -103,7 +104,7 @@ export function CsvUploadSection() {
             <CsvDropZone file={file} onFileSelect={handleFileSelect} />
 
             {templateFailure && <p className="text-body-02-regular text-red-500">{templateFailure}</p>}
-            {preview.isLoading && <p className="text-body-02-regular text-text-secondary">{t("analyzing")}</p>}
+            {preview.isLoading && <ListSkeleton />}
             {previewFailure && <p className="text-body-02-regular text-red-500">{previewFailure}</p>}
             {submitFailure && <p className="text-body-02-regular text-red-500">{submitFailure}</p>}
 

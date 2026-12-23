@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Plus, X } from "lucide-react";
 import { getExhibits } from "@/entities/exhibit/api/get-exhibits";
 import { FilterDropdown } from "@/shared/ui/filter-dropdown";
+import { ListSkeleton } from "@/shared/ui/skeleton";
 import type { ExhibitListItem } from "@/entities/exhibit/model/types";
 import { useTranslations } from "next-intl";
 import { getApiErrorMessage } from "@/shared/api/error-message";
@@ -76,7 +77,7 @@ export function ExhibitPicker({ selected, onChange }: ExhibitPickerProps) {
             {activeFilter && (
                 <div className="max-h-48 overflow-y-auto rounded-md border border-gray-100">
                     {isFetching ? (
-                        <p className="p-3 text-body-02-regular text-text-secondary">{t("loading")}</p>
+                        <ListSkeleton rows={3} className="p-2" />
                     ) : error ? (
                         // 요청 실패를 빈 목록과 구분한다. 서버 문구(detail)가 있으면 그대로 보여 준다
                         <p role="alert" className="whitespace-pre-line p-3 text-body-02-regular text-red-500">

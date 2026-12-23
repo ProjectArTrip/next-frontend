@@ -1,11 +1,14 @@
 "use client";
 
-import { useExhibitDetail } from "@/features/exhibit-edit/model/use-exhibit-detail";
+import { useQuery } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
+import { exhibitDetailQueryOptions } from "@/entities/exhibit/api/exhibit-detail-query";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { HtmlContent } from "@/shared/ui/html-content";
+import { DetailSkeleton } from "@/shared/ui/skeleton";
 
 interface ExhibitDetailModalProps {
     exhibitId: number | null;
@@ -24,53 +27,53 @@ export function ExhibitDetailModal({ exhibitId, open, onClose }: ExhibitDetailMo
 }
 
 function ModalBody({ exhibitId, onClose }: { exhibitId: number; onClose: () => void }) {
-    const { data, isLoading, isError } = useExhibitDetail(exhibitId);
+    const t = useTranslations("exhibit");
+    const tCommon = useTranslations("common");
+    const { data, isLoading, isError } = useQuery(exhibitDetailQueryOptions(exhibitId));
 
     return (
         <>
             <DialogHeader>
-                <DialogTitle>{data?.title ?? "전시 상세"}</DialogTitle>
+                <DialogTitle>{data?.title ?? t("detail.title")}</DialogTitle>
             </DialogHeader>
 
-            {isLoading && (
-                <p className="py-8 text-center text-body-02-regular text-text-secondary">불러오는 중...</p>
-            )}
+            {isLoading && <DetailSkeleton />}
             {isError && (
-                <p className="py-8 text-center text-body-02-regular text-red-500">불러오기 실패</p>
+                <p className="py-8 text-center text-body-02-regular text-red-500">{tCommon("loadFailed")}</p>
             )}
             {data && (
                 <div className="flex flex-col gap-6">
                     {data.posterUrl && <PosterImage url={data.posterUrl} title={data.title} />}
 
-                    <DetailSection title="기본 정보">
-                        <DetailRow label="제목" value={data.title} />
-                        <DetailRow label="설명" value={data.description} html />
-                        <DetailRow label="상태" value={STATUS_LABEL[data.status]} />
+                    <DetailSection title={t("sections.basic")}>
+                        <DetailRow label={t("fields.title")} value={data.title} />
+                        <DetailRow label={t("fields.description")} value={data.description} html />
+                        <DetailRow label={t("fields.status")} value={t(`status.${data.status}`)} />
                     </DetailSection>
 
-                    <DetailSection title="일정">
+                    <DetailSection title={t("sections.schedule")}>
                         <div className="grid grid-cols-2 gap-3">
-                            <DetailRow label="시작일" value={data.startDate} />
-                            <DetailRow label="종료일" value={data.endDate} />
+                            <DetailRow label={t("fields.startDate")} value={data.startDate} />
+                            <DetailRow label={t("fields.endDate")} value={data.endDate} />
                         </div>
                     </DetailSection>
 
-                    <DetailSection title="장소">
+                    <DetailSection title={t("sections.location")}>
                         <div className="grid grid-cols-2 gap-3">
-                            <DetailRow label="전시관명" value={data.exhibitHallName} />
-                            <DetailRow label="국내 여부" value={data.isDomestic ? "국내" : "해외"} />
-                            <DetailRow label="국가" value={data.country} />
-                            <DetailRow label="지역" value={data.region} />
-                            <DetailRow label="주소" value={data.address} />
-                            <DetailRow label="전화번호" value={data.phone} />
+                            <DetailRow label={t("fields.hallName")} value={data.exhibitHallName} />
+                            <DetailRow label={t("fields.isDomestic")} value={data.isDomestic ? t("detail.domestic") : t("detail.overseas")} />
+                            <DetailRow label={t("fields.country")} value={data.country} />
+                            <DetailRow label={t("fields.region")} value={data.region} />
+                            <DetailRow label={t("fields.address")} value={data.address} />
+                            <DetailRow label={t("fields.phone")} value={data.phone} />
                         </div>
-                        <DetailRow label="영업시간" value={data.openingHours} multiline />
+                        <DetailRow label={t("fields.openingHours")} value={data.openingHours} multiline />
                     </DetailSection>
 
-                    <DetailSection title="분류">
+                    <DetailSection title={t("sections.category")}>
                         <div className="grid grid-cols-2 gap-3">
-                            <DetailRow label="장르" value={data.genres?.join(", ")} />
-                            <DetailRow label="스타일" value={data.styles?.join(", ")} />
+                            <DetailRow label={t("fields.genres")} value={data.genres?.join(", ")} />
+                            <DetailRow label={t("fields.styles")} value={data.styles?.join(", ")} />
                         </div>
                     </DetailSection>
 
@@ -81,7 +84,7 @@ function ModalBody({ exhibitId, onClose }: { exhibitId: number; onClose: () => v
                             rel="noopener noreferrer"
                             className="text-body-02-regular text-primary-300 underline underline-offset-2"
                         >
-                            예약 링크 바로가기
+                            {t("detail.ticketLink")}
                         </a>
                     )}
 
@@ -91,14 +94,14 @@ function ModalBody({ exhibitId, onClose }: { exhibitId: number; onClose: () => v
                             onClick={onClose}
                             className="rounded-md border border-gray-200 px-4 py-2 text-body-02-regular text-text-primary hover:bg-gray-50"
                         >
-                            닫기
+                            {tCommon("close")}
                         </button>
                         <Link
                             href={`/admin/exhibits/${exhibitId}/edit`}
                             onClick={onClose}
                             className="rounded-md bg-primary-300 px-4 py-2 text-body-02-regular text-white hover:opacity-90"
                         >
-                            수정하기
+                            {t("detail.edit")}
                         </Link>
                     </div>
                 </div>
@@ -106,13 +109,6 @@ function ModalBody({ exhibitId, onClose }: { exhibitId: number; onClose: () => v
         </>
     );
 }
-
-const STATUS_LABEL: Record<string, string> = {
-    UPCOMING: "전시 예정",
-    ONGOING: "진행 중",
-    ENDING_SOON: "마감 임박",
-    FINISHED: "전시 종료",
-};
 
 function DetailSection({ title, children }: { title: string; children: React.ReactNode }) {
     return (
@@ -145,12 +141,13 @@ function DetailRow({
 }
 
 function PosterImage({ url, title }: { url: string; title: string }) {
+    const t = useTranslations("exhibit.detail");
     const [errored, setErrored] = useState(false);
 
     if (errored) {
         return (
             <div className="flex h-40 w-full items-center justify-center rounded-lg border border-gray-100 bg-gray-50 text-body-02-regular text-text-secondary">
-                이미지를 불러올 수 없습니다.
+                {t("imageFailed")}
             </div>
         );
     }

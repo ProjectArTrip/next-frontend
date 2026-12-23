@@ -1,7 +1,9 @@
 import { pageSchema, type Page } from "@/shared/api/types";
 import { z } from "zod";
 
-const exhibitStatusSchema = z.enum(["UPCOMING", "ONGOING", "ENDING_SOON", "FINISHED"]);
+export const EXHIBIT_STATUSES = ["UPCOMING", "ONGOING", "ENDING_SOON", "FINISHED"] as const;
+
+const exhibitStatusSchema = z.enum(EXHIBIT_STATUSES);
 const draftValueSchema = z.string().nullable();
 
 const textOrEmpty = z.string().nullable().transform((value) => value ?? "");
@@ -89,14 +91,20 @@ export const exhibitImportPreviewSchema = z.object({
     rows: z.array(exhibitImportPreviewRowSchema),
     duplicateRows: z.array(z.number()),
     errors: z.array(exhibitImportErrorSchema),
-    sourceTotalCount: z.number().nullish(),
 });
 
+export const openDataExhibitPreviewSchema = z.object({
+    ...exhibitImportPreviewSchema.shape,
+    duplicateCount: z.number(),
+    checkedCount: z.number(),
+    sourceTotalCount: z.number(),
+});
 
 export const exhibitImportResultSchema = z.object({
     createdCount: z.number(),
     exhibitIds: z.array(z.number()),
     skippedCount: z.number(),
+    errors: z.array(exhibitImportErrorSchema),
 });
 
 export const exhibitImportRejectionSchema = z.object({
@@ -159,4 +167,5 @@ export type ExhibitImportPreviewRow = z.infer<typeof exhibitImportPreviewRowSche
 export type ImportRowStatus = (typeof IMPORT_ROW_STATUSES)[number];
 export type ExhibitImportError = z.infer<typeof exhibitImportErrorSchema>;
 export type ExhibitImportPreview = z.infer<typeof exhibitImportPreviewSchema>;
+export type OpenDataExhibitPreview = z.infer<typeof openDataExhibitPreviewSchema>;
 export type ExhibitImportResult = z.infer<typeof exhibitImportResultSchema>;

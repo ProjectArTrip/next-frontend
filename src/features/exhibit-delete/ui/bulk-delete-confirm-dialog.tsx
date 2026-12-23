@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useBulkDeleteExhibits } from "@/features/exhibit-delete/model/use-bulk-delete-exhibits";
 import { Button } from "@/shared/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
@@ -17,6 +18,8 @@ export function BulkDeleteConfirmDialog({
     onOpenChange,
     onSuccess,
 }: BulkDeleteConfirmDialogProps) {
+    const t = useTranslations("exhibit.delete");
+    const tCommon = useTranslations("common");
     const { mutate, isPending } = useBulkDeleteExhibits();
 
     const handleConfirm = () => {
@@ -32,10 +35,9 @@ export function BulkDeleteConfirmDialog({
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>전시를 삭제하시겠습니까?</DialogTitle>
+                    <DialogTitle>{t("title")}</DialogTitle>
                     <DialogDescription>
-                        선택한 {exhibitIds.length}개의 전시가 목록에서 즉시 제거됩니다.
-                        이 작업은 다시 되돌릴 수 없습니다.
+                        {t("bulkDescription", { count: exhibitIds.length })}
                     </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
@@ -44,14 +46,14 @@ export function BulkDeleteConfirmDialog({
                         onClick={() => onOpenChange(false)}
                         disabled={isPending}
                     >
-                        취소
+                        {tCommon("cancel")}
                     </Button>
                     <Button
                         variant="primary"
                         onClick={handleConfirm}
                         disabled={isPending}
                     >
-                        {isPending ? "삭제 중..." : "삭제"}
+                        {isPending ? tCommon("deleting") : tCommon("delete")}
                     </Button>
                 </DialogFooter>
             </DialogContent>

@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { Button } from "@/shared/ui/button";
 import { useRejectReview } from "@/features/review-moderation/model/use-review-mutations";
 
-const PRESET_REASONS = ["욕설/부적절한 표현", "스팸/광고성 내용", "주제와 무관한 내용"];
-const ETC = "기타";
+const REJECT_REASONS = ["abusive", "spam", "irrelevant", "etc"] as const;
+type RejectReason = (typeof REJECT_REASONS)[number];
 
 interface RejectReviewDialogProps {
     reviewId: number;
@@ -16,11 +17,13 @@ interface RejectReviewDialogProps {
 }
 
 export function RejectReviewDialog({ reviewId, open, onOpenChange, onSuccess }: RejectReviewDialogProps) {
-    const [selected, setSelected] = useState(PRESET_REASONS[0]);
+    const t = useTranslations("review.reject");
+    const tCommon = useTranslations("common");
+    const [selected, setSelected] = useState<RejectReason>(REJECT_REASONS[0]);
     const [etcText, setEtcText] = useState("");
     const { mutate, isPending } = useRejectReview();
 
-    const reason = selected === ETC ? etcText.trim() : selected;
+    const reason = selected === "etc" ? etcText.trim() : t(`reasons.${selected}`);
     const canSubmit = reason.length > 0 && !isPending;
 
     const handleConfirm = () => {
@@ -30,7 +33,7 @@ export function RejectReviewDialog({ reviewId, open, onOpenChange, onSuccess }: 
             {
                 onSuccess: () => {
                     onOpenChange(false);
-                    setSelected(PRESET_REASONS[0]);
+                    setSelected(REJECT_REASONS[0]);
                     setEtcText("");
                     onSuccess?.();
                 },
@@ -42,12 +45,12 @@ export function RejectReviewDialog({ reviewId, open, onOpenChange, onSuccess }: 
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>리뷰를 반려하시겠습니까?</DialogTitle>
-                    <DialogDescription>반려 사유를 입력해 주세요.</DialogDescription>
+                    <DialogTitle>{t("title")}</DialogTitle>
+                    <DialogDescription>{t("description")}</DialogDescription>
                 </DialogHeader>
 
                 <div className="flex flex-col gap-2">
-                    {[...PRESET_REASONS, ETC].map((option) => (
+                    {REJECT_REASONS.map((option) => (
                         <label key={option} className="flex items-center gap-2 text-body-01-regular text-text-primary">
                             <input
                                 type="radio"
@@ -56,24 +59,24 @@ export function RejectReviewDialog({ reviewId, open, onOpenChange, onSuccess }: 
                                 onChange={() => setSelected(option)}
                                 className="h-4 w-4 accent-primary-300"
                             />
-                            {option}
+                            {t(`reasons.${option}`)}
                         </label>
                     ))}
-                    {selected === ETC && (
+                    {selected === "etc" && (
                         <input
                             type="text"
                             value={etcText}
                             onChange={(e) => setEtcText(e.target.value)}
-                            placeholder="반려 사유를 입력하세요."
+                            placeholder={t("placeholder")}
                             className="mt-1 w-full rounded-md border border-gray-200 px-3 py-2 text-body-02-regular outline-none focus:border-primary-300"
                         />
                     )}
                 </div>
 
                 <DialogFooter>
-                    <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>취소</Button>
+                    <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>{tCommon("cancel")}</Button>
                     <Button variant="primary" onClick={handleConfirm} disabled={!canSubmit}>
-                        {isPending ? "처리 중..." : "확인"}
+                        {isPending ? tCommon("processing") : tCommon("confirm")}
                     </Button>
                 </DialogFooter>
             </DialogContent>

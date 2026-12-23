@@ -21,6 +21,7 @@ interface RequestOptions {
     query?: QueryParams;
     body?: unknown;
     signal?: AbortSignal;
+    timeoutMs?: number;
 }
 
 interface SchemaOptions<T> extends RequestOptions {
@@ -61,7 +62,7 @@ const send = (method: HttpMethod, path: string, options: RequestOptions): Promis
         body = JSON.stringify(options.body);
     }
 
-    const timeout = AbortSignal.timeout(DEFAULT_TIMEOUT_MS);
+    const timeout = AbortSignal.timeout(options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
     const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
 
     return fetch(buildUrl(path, options.query), {
