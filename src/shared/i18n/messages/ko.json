@@ -16,7 +16,6 @@
         "loadFailed": "불러오기 실패",
         "totalCount": "총 {count}건",
         "deleteSelected": "선택 삭제 ({count})",
-        "allStatuses": "전체 상태",
         "searchPlaceholder": "검색어를 입력하세요.",
         "pageSize": "{size}개씩 보기",
         "pageSizeAll": "전체 보기",
@@ -30,9 +29,7 @@
     "nav": {
         "exhibits": "전시 관리",
         "banners": "배너 관리",
-        "curations": "큐레이션 관리",
         "artistRequests": "아티스트 신청 관리",
-        "reviews": "전시 리뷰 관리",
         "stamps": "스탬프 관리",
         "exhibitReports": "전시 제안 요청 관리",
         "notices": "공지사항"
@@ -198,22 +195,6 @@
             "title": "전시 수정",
             "description": "ARTTRIP 관리자 페이지 - 전시 정보 수정"
         },
-        "curations": {
-            "title": "큐레이션 관리",
-            "description": "ARTTRIP 관리자 페이지 - 큐레이션 관리"
-        },
-        "curationCreate": {
-            "title": "큐레이션 등록",
-            "description": "ARTTRIP 관리자 페이지 - 큐레이션 등록"
-        },
-        "curationEdit": {
-            "title": "큐레이션 수정",
-            "description": "ARTTRIP 관리자 페이지 - 큐레이션 수정"
-        },
-        "reviews": {
-            "title": "전시 리뷰 관리",
-            "description": "ARTTRIP 관리자 페이지 - 전시 리뷰 관리"
-        },
         "banners": {
             "title": "배너 관리",
             "description": "ARTTRIP 관리자 페이지 - 배너 관리"
@@ -337,119 +318,6 @@
             "description": "“{title}” 전시가 목록에서 즉시 제거됩니다. 이 작업은 다시 되돌릴 수 없습니다.",
             "bulkDescription": "선택한 {count}개의 전시가 목록에서 즉시 제거됩니다. 이 작업은 다시 되돌릴 수 없습니다.",
             "editDescription": "\"{title}\" 전시가 목록에서 제거됩니다."
-        }
-    },
-    "curation": {
-        "exhibitPicker": {
-            "countryPlaceholder": "해외 국가",
-            "regionPlaceholder": "국내 지역",
-            "empty": "해당 국가/지역의 전시가 없습니다.",
-            "loadFailed": "전시 목록을 불러오지 못했습니다.",
-            "selectedCount": "선택된 전시 ({count})",
-            "selectedEmpty": "국가/지역을 선택해 전시를 추가하세요."
-        },
-        "list": {
-            "columns": {
-                "title": "큐레이션명",
-                "exhibitCount": "등록 전시 수",
-                "createdAt": "등록일",
-                "period": "노출 기간",
-                "status": "상태",
-                "actions": "관리"
-            },
-            "create": "큐레이션 등록",
-            "empty": "등록된 큐레이션이 없습니다.",
-            "emptyFiltered": "해당 조건에 일치하는 큐레이션이 없습니다.",
-            "bulkDeleteTitle": "선택한 큐레이션을 삭제하시겠습니까?",
-            "bulkDeleteDescription": "선택한 {count}개가 삭제됩니다. 되돌릴 수 없습니다.",
-            "deleteTitle": "큐레이션을 삭제하시겠습니까?",
-            "deleteDescription": "\"{title}\" 큐레이션이 삭제됩니다."
-        },
-        "filter": {
-            "activePlaceholder": "노출 상태",
-            "active": {
-                "on": "노출 ON",
-                "off": "노출 OFF"
-            },
-            "reset": "전체 초기화"
-        },
-        "form": {
-            "active": "노출 상태",
-            "activeOn": "ON (노출)",
-            "activeOff": "OFF (숨김)",
-            "title": "큐레이션명",
-            "titlePlaceholder": "큐레이션 이름",
-            "refreshCycle": "갱신 주기",
-            "refreshCycles": {
-                "MONTHLY": "매월",
-                "BIWEEKLY": "격주"
-            },
-            "sortType": "정렬 기준",
-            "sortTypes": {
-                "NONE": "기본",
-                "LATEST": "최신순",
-                "POPULAR": "인기순",
-                "ENDING_SOON": "마감임박순"
-            },
-            "visibleFrom": "노출 시작일",
-            "visibleTo": "노출 종료일",
-            "exhibits": "전시 추가"
-        }
-    },
-    "review": {
-        "status": {
-            "PENDING": "대기",
-            "APPROVED": "승인",
-            "REJECTED": "반려"
-        },
-        "list": {
-            "columns": {
-                "exhibitTitle": "전시명",
-                "content": "리뷰 내용",
-                "nickname": "닉네임",
-                "stampIssued": "스탬프 발급",
-                "visitDate": "방문일",
-                "createdAt": "작성일",
-                "status": "상태",
-                "actions": "관리"
-            },
-            "statusFilter": "리뷰 상태",
-            "searchPlaceholder": "전시명 또는 닉네임 검색",
-            "empty": "등록된 리뷰가 없습니다.",
-            "emptyFiltered": "해당 조건에 일치하는 리뷰가 없습니다."
-        },
-        "stamp": {
-            "issued": "발급",
-            "notIssued": "미발급"
-        },
-        "detail": {
-            "title": "리뷰 상세",
-            "loadFailed": "불러오기 실패: {message}",
-            "nickname": "작성자",
-            "visitDate": "방문일",
-            "createdAt": "작성일",
-            "stampIssued": "스탬프 발급",
-            "status": "상태",
-            "rejectionReason": "반려 사유: {reason}",
-            "imageAlt": "리뷰 이미지",
-            "noImages": "첨부된 이미지가 없습니다."
-        },
-        "actions": {
-            "approve": "승인",
-            "reject": "반려",
-            "deleteTitle": "리뷰를 삭제하시겠습니까?",
-            "deleteDescription": "삭제된 리뷰는 복구할 수 없으며 작성자에게 리뷰 삭제 알림이 발송됩니다."
-        },
-        "reject": {
-            "title": "리뷰를 반려하시겠습니까?",
-            "description": "반려 사유를 입력해 주세요.",
-            "reasons": {
-                "abusive": "욕설/부적절한 표현",
-                "spam": "스팸/광고성 내용",
-                "irrelevant": "주제와 무관한 내용",
-                "etc": "기타"
-            },
-            "placeholder": "반려 사유를 입력하세요."
         }
     },
     "banner": {
