@@ -31,8 +31,6 @@ export const COLUMNS: ColumnDef[] = [
     { field: "description", label: "description", width: 240 },
     { field: "startDate", label: "startDate", width: 120 },
     { field: "endDate", label: "endDate", width: 120 },
-    { field: "region", label: "region", width: 110 },
-    { field: "city", label: "city", width: 110 },
     { field: "exhibitHallName", label: "hall", width: 160 },
     { field: "genres", label: "genres", width: 160 },
     { field: "styles", label: "styles", width: 160 },

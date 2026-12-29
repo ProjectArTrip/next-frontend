@@ -64,8 +64,8 @@ export function ExhibitFilterBar() {
                 <FilterDropdown
                     placeholder={t("region")}
                     options={[{ value: undefined, label: t("region") }, ...regionOptions]}
-                    value={filters.region}
-                    onChange={(value) => applyFilters({ ...filters, region: value })}
+                    value={filters.sido}
+                    onChange={(value) => applyFilters({ ...filters, sido: value })}
                 />
                 <MultiFilterDropdown
                     placeholder={t("genre")}

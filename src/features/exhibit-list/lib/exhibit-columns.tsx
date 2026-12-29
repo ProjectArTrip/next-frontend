@@ -75,7 +75,7 @@ export function createExhibitColumns({ t, onTitleClick, renderActions }: Exhibit
             header: t("columns.region"),
             size: 110,
             accessorFn: (row) =>
-                [row.region, row.city].filter(Boolean).join(" / ") || "-",
+                [row.sido, row.sigugun].filter(Boolean).join(" / ") || "-",
         },
         {
             accessorKey: "genres",

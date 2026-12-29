@@ -11,8 +11,6 @@ export interface CreateExhibitPayload {
     endDate: string | null;
     status: ExhibitStatus;
     exhibitHallName: string;
-    region: string;
-    city: string;
     address: string;
     openingHours: string;
     phone: string;

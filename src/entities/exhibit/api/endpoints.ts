@@ -5,6 +5,6 @@ export const EXHIBIT_ENDPOINTS = {
     importTemplate: "/admin/exhibits/import/template",
     importPreview: "/admin/exhibits/import/preview",
     import: "/admin/exhibits/import",
-    regions: "/exhibits/regions",
+    sidos: "/exhibits/sidos",
     openDataPreview: "/admin/exhibits/opendata/preview",
 } as const;

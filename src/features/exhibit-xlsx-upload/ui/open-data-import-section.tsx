@@ -81,7 +81,8 @@ export function OpenDataImportSection() {
                     keepFailedRows(queryClient, formRows, result.errors);
                     return;
                 }
-                queryClient.resetQueries({ queryKey: OPEN_DATA_PREVIEW_QUERY_KEY });
+                setStarted(false);
+                queryClient.removeQueries({ queryKey: OPEN_DATA_PREVIEW_QUERY_KEY });
             },
         });
     });
