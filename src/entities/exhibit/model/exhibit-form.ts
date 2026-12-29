@@ -9,8 +9,6 @@ export interface ExhibitFormState {
     endDate: string;
     status: ExhibitStatus;
     exhibitHallName: string;
-    region: string;
-    city: string;
     address: string;
     openingHours: string;
     phone: string;

@@ -10,7 +10,6 @@ import { isFormValid, type ExhibitFormState } from "@/entities/exhibit/model/exh
 import { EXHIBIT_STATUSES } from "@/entities/exhibit/model/types";
 import type { CreateExhibitPayload } from "@/entities/exhibit/api/create-exhibit";
 import { useCreateExhibit } from "@/features/exhibit-create/model/use-create-exhibit";
-import { domesticRegionsQueryOptions } from "@/entities/exhibit/api/location-query";
 import { FormField } from "@/shared/ui/form-field";
 import { FilterDropdown } from "@/shared/ui/filter-dropdown";
 import { MultiSelectChips } from "@/shared/ui/multi-select-chips";
@@ -31,8 +30,6 @@ const INITIAL_FORM: ExhibitFormState = {
     endDate: "",
     status: "UPCOMING",
     exhibitHallName: "",
-    region: "",
-    city: "",
     address: "",
     openingHours: "",
     phone: "",
@@ -57,8 +54,6 @@ function toCreatePayload(form: ExhibitFormState): CreateExhibitPayload {
         endDate: isValidIsoDate(form.endDate) ? rawEnd : null,
         status: form.status,
         exhibitHallName: form.exhibitHallName.trim(),
-        region: form.region,
-        city: form.city.trim(),
         address: form.address,
         openingHours: form.openingHours,
         phone: form.phone,
@@ -109,9 +104,6 @@ export function ExhibitCreateForm() {
     const searchParams = useSearchParams();
     const reportId = searchParams.get("reportId");
 
-
-    const { data: regions = [] } = useQuery(domesticRegionsQueryOptions);
-
     const { data: genreNames = [] } = useQuery({
         ...keywordsQueryOptions,
         select: (keywords) => keywordNamesOf(keywords, "GENRE"),
@@ -122,11 +114,6 @@ export function ExhibitCreateForm() {
     });
 
     const statusOptions = EXHIBIT_STATUSES.map((value) => ({ value, label: t(`status.${value}`) }));
-    const regionOptions = [
-        { value: undefined, label: t("form.regionPlaceholder") },
-        ...regions.map((r) => ({ value: r, label: r })),
-    ];
-
     const setField = <K extends keyof ExhibitFormState>(key: K, value: ExhibitFormState[K]) => {
         setForm((prev) => ({ ...prev, [key]: value }));
     };
@@ -221,23 +208,6 @@ export function ExhibitCreateForm() {
                         onChange={(e) => setField("exhibitHallName", e.target.value)}
                         className={INPUT_CLASS} />
                 </FormField>
-
-                <div className="grid grid-cols-2 gap-4">
-                    <FormField label={t("fields.region")}>
-                        <FilterDropdown
-                            placeholder={t("form.regionPlaceholder")}
-                            options={regionOptions}
-                            value={form.region || undefined}
-                            onChange={(v) => setField("region", v ?? "")}
-                            className="w-full"
-                        />
-                    </FormField>
-                    <FormField label={t("fields.city")}>
-                        <input type="text" value={form.city}
-                            onChange={(e) => setField("city", e.target.value)}
-                            className={INPUT_CLASS} />
-                    </FormField>
-                </div>
 
                 <FormField label={t("fields.address")}>
                     <input type="text" value={form.address}

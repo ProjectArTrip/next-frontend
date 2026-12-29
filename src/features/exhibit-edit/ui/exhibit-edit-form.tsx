@@ -15,7 +15,6 @@ import { FilterDropdown } from "@/shared/ui/filter-dropdown";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { MultiSelectChips } from "@/shared/ui/multi-select-chips";
 import { keywordsQueryOptions } from "@/entities/keyword/api/keywords-query";
-import { domesticRegionsQueryOptions } from "@/entities/exhibit/api/location-query";
 import { useQuery } from "@tanstack/react-query";
 import { keywordNamesOf } from "@/entities/keyword/model/types";
 
@@ -40,12 +39,6 @@ export function ExhibitEditForm({ initial, returnUrl, isDeleting, onDelete }: Ex
     const valid = isFormValid(form);
     const isSubmitting = updateMutation.isPending;
     const statusOptions = EXHIBIT_STATUSES.map((value) => ({ value, label: t(`status.${value}`) }));
-    const { data: regions = [] } = useQuery(domesticRegionsQueryOptions);
-    const regionNames = [...new Set([...regions, initial.region])].filter(Boolean);
-    const regionOptions = [
-        { value: undefined, label: t("form.regionPlaceholder") },
-        ...regionNames.map((name) => ({ value: name, label: name })),
-    ];
 
     const handleDelete = () => {
         onDelete(() => {
@@ -132,22 +125,6 @@ export function ExhibitEditForm({ initial, returnUrl, isDeleting, onDelete }: Ex
                         onChange={(e) => setField("exhibitHallName", e.target.value)}
                         className={INPUT_CLASS} />
                 </FormField>
-                <div className="grid grid-cols-2 gap-4">
-                    <FormField label={t("fields.region")}>
-                        <FilterDropdown
-                            placeholder={t("form.regionPlaceholder")}
-                            options={regionOptions}
-                            value={form.region || undefined}
-                            onChange={(v) => setField("region", v ?? "")}
-                            className="w-full"
-                        />
-                    </FormField>
-                    <FormField label={t("fields.city")}>
-                        <input type="text" value={form.city}
-                            onChange={(e) => setField("city", e.target.value)}
-                            className={INPUT_CLASS} />
-                    </FormField>
-                </div>
                 <FormField label={t("fields.address")}>
                     <input type="text" value={form.address}
                         onChange={(e) => setField("address", e.target.value)}

@@ -93,8 +93,8 @@ function ExhibitDetailView({ exhibit }: { exhibit: ExhibitDetail }) {
                 <h2 className="text-body-01-bold text-text-primary">{t("sections.location")}</h2>
                 <dl className="grid grid-cols-2 gap-3">
                     <DetailRow label={t("fields.hallName")} value={exhibit.exhibitHallName} />
-                    <DetailRow label={t("fields.region")} value={exhibit.region} />
-                    <DetailRow label={t("fields.city")} value={exhibit.city} />
+                    <DetailRow label={t("fields.region")} value={exhibit.sido} />
+                    <DetailRow label={t("fields.city")} value={exhibit.sigugun} />
                     <DetailRow label={t("fields.address")} value={exhibit.address} />
                     <DetailRow label={t("fields.latitude")} value={exhibit.latitude != null ? String(exhibit.latitude) : "-"} />
                     <DetailRow label={t("fields.longitude")} value={exhibit.longitude != null ? String(exhibit.longitude) : "-"} />

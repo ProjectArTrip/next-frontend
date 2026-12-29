@@ -52,7 +52,7 @@ const parseNonEmptyArray = (raws: string[]): string[] => raws.filter((r) => r.le
 export interface ExhibitListFilters {
     keyword?: string;
     status: ExhibitStatus[];
-    region?: string;
+    sido?: string;
     genre: string[];
     startDate?: string;
     endDate?: string;
@@ -73,7 +73,7 @@ export function useExhibitListQuery() {
     const filters = useMemo<ExhibitListFilters>(() => ({
         keyword: searchParams.get(KEYWORD_PARAM) ?? undefined,
         status: parseStatusArray(searchParams.getAll(STATUS_PARAM)),
-        region: searchParams.get(REGION_PARAM) ?? undefined,
+        sido: searchParams.get(REGION_PARAM) ?? undefined,
         genre: parseNonEmptyArray(searchParams.getAll(GENRE_PARAM)),
         startDate: parseSingle(DateSchema, searchParams.get(START_DATE_PARAM)),
         endDate: parseSingle(DateSchema, searchParams.get(END_DATE_PARAM)),
@@ -93,7 +93,7 @@ export function useExhibitListQuery() {
         if (next.sort !== DEFAULT_SORT) params.set(SORT_PARAM, next.sort);
         if (next.direction !== DEFAULT_DIRECTION) params.set(DIRECTION_PARAM, next.direction);
         next.status?.forEach((v) => params.append(STATUS_PARAM, v));
-        if (next.region) params.set(REGION_PARAM, next.region);
+        if (next.sido) params.set(REGION_PARAM, next.sido);
         next.genre?.forEach((v) => params.append(GENRE_PARAM, v));
         if (next.keyword) params.set(KEYWORD_PARAM, next.keyword);
         if (next.startDate) params.set(START_DATE_PARAM, next.startDate);
@@ -117,7 +117,7 @@ export const hasActiveFilters = (filters: ExhibitListFilters): boolean => {
     return Boolean(
         filters.keyword ||
         filters.status.length > 0 ||
-        filters.region ||
+        filters.sido ||
         filters.genre.length > 0 ||
         filters.startDate ||
         filters.endDate,

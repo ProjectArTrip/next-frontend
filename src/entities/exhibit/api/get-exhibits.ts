@@ -15,7 +15,7 @@ export interface GetExhibitsParams {
     direction?: SortDirection;
     keyword?: string;
     status?: ExhibitStatus[];
-    region?: string;
+    sido?: string;
     genre?: string[];
     startDate?: string;
     endDate?: string;
@@ -38,7 +38,7 @@ export function getExhibits(
             direction: params.direction,
             keyword: params.keyword,
             status: nonEmpty(params.status),
-            region: params.region,
+            sido: params.sido,
             genre: nonEmpty(params.genre),
             startDate: params.startDate,
             endDate: params.endDate,

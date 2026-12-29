@@ -54,7 +54,7 @@ function ModalBody({ exhibitId, onClose }: { exhibitId: number; onClose: () => v
                             <DetailRow label={t("fields.hallName")} value={data.exhibitHallName} />
                             <DetailRow label={t("fields.startDate")} value={data.startDate} />
                             <DetailRow label={t("fields.endDate")} value={data.endDate} />
-                            <DetailRow label={t("fields.region")} value={data.region} />
+                            <DetailRow label={t("fields.region")} value={data.sido} />
                         </dl>
                     </div>
 
@@ -67,7 +67,7 @@ function ModalBody({ exhibitId, onClose }: { exhibitId: number; onClose: () => v
 
                     <DetailSection title={t("sections.location")}>
                         <dl className="grid grid-cols-2 gap-3">
-                            <DetailRow label={t("fields.city")} value={data.city} />
+                            <DetailRow label={t("fields.city")} value={data.sigugun} />
                             <DetailRow label={t("fields.address")} value={data.address} />
                             <DetailRow label={t("fields.phone")} value={data.phone} />
                         </dl>

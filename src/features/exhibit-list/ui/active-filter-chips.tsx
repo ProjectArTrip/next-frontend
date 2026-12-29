@@ -17,7 +17,7 @@ const collectChips = (
     const chips: ChipDef[] = [];
     if (filters.keyword) chips.push({ key: "keyword", label: t("chips.keyword", { value: filters.keyword }) });
     filters.status.forEach((s) => chips.push({ key: "status", value: s, label: t(`status.${s}`) }));
-    if (filters.region) chips.push({ key: "region", label: t("chips.region", { value: filters.region }) });
+    if (filters.sido) chips.push({ key: "sido", label: t("chips.region", { value: filters.sido }) });
     filters.genre.forEach((g) => chips.push({ key: "genre", value: g, label: g }));
     if (filters.startDate) chips.push({ key: "startDate", label: t("chips.startDate", { value: filters.startDate }) });
     if (filters.endDate) chips.push({ key: "endDate", label: t("chips.endDate", { value: filters.endDate }) });
