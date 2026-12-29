@@ -53,18 +53,17 @@ export function FilterDropdown<T extends string>({
             <button
                 type="button"
                 id={id}
-                // 라벨만 연결하면 고른 값이 읽히지 않아 값도 이름에 넣는다
                 aria-labelledby={labelledBy && `${labelledBy} ${valueId}`}
                 disabled={disabled}
                 onClick={() => setOpen((prev) => !prev)}
-                className="flex w-full items-center justify-between rounded-md border border-gray-200 bg-white px-3 py-2 text-body-02-regular hover:bg-gray-50 disabled:cursor-not-allowed
+                className="flex w-full items-center justify-between field-surface px-3 py-2 text-body-02-regular hover:bg-gray-50 disabled:cursor-not-allowed
   disabled:opacity-40"
             >
                 <span id={valueId} className={hasSelection ? "text-text-primary" : "text-text-secondary"}>{displayLabel}</span>
                 <ChevronDown className={`h-4 w-4 text-text-secondary transition-transform ${open ? "rotate-180" : ""}`} />
             </button>
             {open && (
-                <ul className="absolute left-0 top-full z-10 mt-1 max-h-60 w-full overflow-auto rounded-md border border-gray-200 bg-white shadow-md">
+                <ul className="absolute left-0 top-full z-10 mt-1 max-h-60 w-full overflow-auto menu-surface p-1">
                     {options.map((option) => {
                         const isSelected = option.value === value;
                         return (
@@ -72,7 +71,7 @@ export function FilterDropdown<T extends string>({
                                 <button
                                     type="button"
                                     onClick={() => { onChange(option.value); setOpen(false); }}
-                                    className={`flex w-full items-center justify-between px-3 py-2 text-left text-body-02-regular hover:bg-gray-50 ${isSelected ? "text-text-primary" :
+                                    className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-body-02-regular hover:bg-gray-50 ${isSelected ? "text-text-primary" :
                                         "text-text-secondary"}`}
                                 >
                                     <span>{option.label}</span>

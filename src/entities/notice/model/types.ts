@@ -21,7 +21,6 @@ export interface CreateNoticeResponse {
     message: string;
 }
 
-// shortcut: 백엔드에 공지사항 관리자 API가 아직 없어 기존 프론트 타입을 그대로 옮겼다. 백엔드 라우트가 생기면 응답과 대조한다
 const noticeListItemSchema: z.ZodType<NoticeListItem> = z.object({
     noticeId: z.number(),
     title: z.string(),

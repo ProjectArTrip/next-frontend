@@ -24,7 +24,7 @@ export function ExhibitDetailSection({ exhibitId }: ExhibitDetailSectionProps) {
             <div className="flex items-center justify-between">
                 <Link
                     href="/admin/exhibits"
-                    className="flex w-fit items-center gap-2 text-headline-04 font-bold text-text-primary hover:opacity-80"
+                    className="flex w-fit items-center gap-2 text-headline font-bold text-text-primary hover:opacity-80"
                 >
                     <ChevronLeft className="h-6 w-6" />
                     {t("title")}
@@ -39,15 +39,17 @@ export function ExhibitDetailSection({ exhibitId }: ExhibitDetailSectionProps) {
                 )}
             </div>
 
-            {isLoading && <DetailSkeleton />}
-            {isError && (
-                <p className="text-body-01-regular text-red-500">
-                    {tCommon("errorMessage", {
-                        message: error instanceof Error ? error.message : tCommon("unknownError"),
-                    })}
-                </p>
-            )}
-            {data && <ExhibitDetailView exhibit={data} />}
+            <section className="flex flex-col gap-6 rounded-2xl border border-gray-50 bg-gray-0 p-8">
+                {isLoading && <DetailSkeleton />}
+                {isError && (
+                    <p className="text-body-01-regular text-red-500">
+                        {tCommon("errorMessage", {
+                            message: error instanceof Error ? error.message : tCommon("unknownError"),
+                        })}
+                    </p>
+                )}
+                {data && <ExhibitDetailView exhibit={data} />}
+            </section>
         </div>
     );
 }
@@ -91,9 +93,8 @@ function ExhibitDetailView({ exhibit }: { exhibit: ExhibitDetail }) {
                 <h2 className="text-body-01-bold text-text-primary">{t("sections.location")}</h2>
                 <dl className="grid grid-cols-2 gap-3">
                     <DetailRow label={t("fields.hallName")} value={exhibit.exhibitHallName} />
-                    <DetailRow label={t("fields.isDomestic")} value={exhibit.isDomestic ? t("detail.domestic") : t("detail.overseas")} />
-                    <DetailRow label={t("fields.country")} value={exhibit.country} />
                     <DetailRow label={t("fields.region")} value={exhibit.region} />
+                    <DetailRow label={t("fields.city")} value={exhibit.city} />
                     <DetailRow label={t("fields.address")} value={exhibit.address} />
                     <DetailRow label={t("fields.latitude")} value={exhibit.latitude != null ? String(exhibit.latitude) : "-"} />
                     <DetailRow label={t("fields.longitude")} value={exhibit.longitude != null ? String(exhibit.longitude) : "-"} />

@@ -17,7 +17,6 @@ const collectChips = (
     const chips: ChipDef[] = [];
     if (filters.keyword) chips.push({ key: "keyword", label: t("chips.keyword", { value: filters.keyword }) });
     filters.status.forEach((s) => chips.push({ key: "status", value: s, label: t(`status.${s}`) }));
-    if (filters.country) chips.push({ key: "country", label: t("chips.country", { value: filters.country }) });
     if (filters.region) chips.push({ key: "region", label: t("chips.region", { value: filters.region }) });
     filters.genre.forEach((g) => chips.push({ key: "genre", value: g, label: g }));
     if (filters.startDate) chips.push({ key: "startDate", label: t("chips.startDate", { value: filters.startDate }) });
@@ -44,7 +43,7 @@ export function ActiveFilterChips({ filters, onRemove, onReset }: ActiveFilterCh
                     type="button"
                     key={`${chip.key}:${chip.value ?? "-"}`}
                     onClick={() => onRemove(chip.key, chip.value)}
-                    className="flex items-center gap-1 rounded-full bg-gray-100 px-3 py-1 text-body-03-regular text-gray-700 hover:bg-gray-200"
+                    className="flex items-center gap-1 rounded-full border border-primary-300 bg-gray-0 px-3 py-1 text-body-03-regular text-primary-300 hover:bg-primary-100"
                 >
                     <span>{chip.label}</span>
                     <X className="h-3 w-3" />

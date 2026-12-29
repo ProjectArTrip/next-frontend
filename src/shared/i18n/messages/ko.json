@@ -106,6 +106,12 @@
         "errorTitle": "확인이 필요한 항목이 {count}개 있습니다. 표에서 빨간 칸을 고친 뒤 다시 등록해 주세요.",
         "errorRow": "{row}행",
         "emptyCell": "비어 있음",
+        "emptyChip": "{label} {count}",
+        "keywordSummary": "{name} 외 {count}",
+        "excludedKeywords": {
+            "title": "등록되지 않은 장르 또는 스타일 {count}개를 제외했습니다.",
+            "item": "{row}행 [{field}] {name}"
+        },
         "cellEdit": {
             "start": "수정",
             "confirm": "수정 확정",
@@ -125,13 +131,15 @@
         },
         "openData": {
             "title": "공공 데이터 전시 가져오기",
-            "fetching": "가져오는 중 {percent}%",
+            "fetching": "공공 데이터에서 전시를 가져오는 중",
             "progress": "전체 {total}건 중 {checked}건을 확인했습니다.",
             "loaded": "새로 등록할 전시 {count}건을 불러왔습니다.",
             "duplicatesExcluded": "이미 등록된 {count}건은 제외했습니다.",
             "empty": "새로 가져올 전시가 없습니다.",
             "retry": "다시 시도",
-            "submit": "전체 등록"
+            "submit": "전체 등록",
+            "start": "공공 데이터 가져오기",
+            "startHint": "버튼을 누르면 공공 데이터에서 전시를 가져옵니다. 건수가 많으면 시간이 걸릴 수 있습니다."
         },
         "result": {
             "title": "등록 결과",
@@ -148,8 +156,8 @@
             "startDate": "전시 시작일",
             "endDate": "전시 종료일",
             "rowNumber": "행",
-            "country": "국가",
             "region": "지역",
+            "city": "시군구",
             "styles": "전시 스타일",
             "hall": "장소",
             "genres": "장르",
@@ -231,9 +239,8 @@
             "startDate": "시작일",
             "endDate": "종료일",
             "hallName": "전시관명",
-            "isDomestic": "국내 여부",
-            "country": "국가",
             "region": "지역",
+            "city": "시군구",
             "address": "주소",
             "latitude": "위도",
             "longitude": "경도",
@@ -254,7 +261,7 @@
             "columns": {
                 "title": "전시 제목",
                 "period": "기간",
-                "region": "국가/지역",
+                "region": "지역/시군구",
                 "genres": "장르",
                 "hall": "전시관",
                 "status": "상태",
@@ -274,13 +281,11 @@
                 "FINISHED": "종료"
             },
             "statusPlaceholder": "전시 상태",
-            "country": "국가",
             "region": "지역",
             "genre": "장르",
             "searchHint": "한글/영문 1글자 이상 입력 시 결과가 노출됩니다.",
             "chips": {
                 "keyword": "검색: {value}",
-                "country": "국가: {value}",
                 "region": "지역: {value}",
                 "startDate": "시작: {value}",
                 "endDate": "종료: {value}"
@@ -289,8 +294,6 @@
         "detail": {
             "title": "전시 상세",
             "edit": "수정하기",
-            "domestic": "국내",
-            "overseas": "해외",
             "ticketLink": "예약 링크 바로가기",
             "imageFailed": "이미지를 불러올 수 없습니다."
         },
@@ -298,11 +301,8 @@
             "editTitle": "전시 수정",
             "startDate": "전시 시작일",
             "endDate": "전시 종료일",
-            "isDomestic": "국내 전시",
             "statusPlaceholder": "상태 선택",
-            "countryPlaceholder": "국가 선택",
             "regionPlaceholder": "지역 선택",
-            "regionInputPlaceholder": "지역 입력",
             "genresPlaceholder": "장르 선택",
             "stylesPlaceholder": "스타일 선택",
             "createOpeningHoursPlaceholder": "월 - 금 10:00 - 19:00 \n토-일 10:00 - 18:00",

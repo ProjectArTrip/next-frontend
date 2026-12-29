@@ -24,9 +24,7 @@ export default async function AdminExhibitEditPage({ params, searchParams }: Pag
     }
     return (
         <div className="p-10">
-            <section className="rounded-2xl border border-gray-50 bg-gray-0 p-8">
-                <ExhibitEditor exhibitId={exhibitId} returnUrl={toSafeAdminPath(returnUrl) ?? "/admin/exhibits"} />
-            </section>
+            <ExhibitEditor exhibitId={exhibitId} returnUrl={toSafeAdminPath(returnUrl) ?? "/admin/exhibits"} />
         </div>
     )
 }

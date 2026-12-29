@@ -10,11 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function AdminExhibitsNewPage() {
     return (
         <div className="p-10">
-            <section className="rounded-2xl border border-gray-50 bg-gray-0 p-8">
-                <CsvUploadSection />
-                
-            </section>
-            
+            <CsvUploadSection />
         </div>
     );
 }

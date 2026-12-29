@@ -1,49 +1,75 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { ListSkeleton } from "@/shared/ui/skeleton";
 import { getApiErrorMessage } from "@/shared/api/error-message";
 import { saveBlob } from "@/shared/lib/save-blob";
-import { exhibitDraftSchema, type ExhibitImportError } from "@/entities/exhibit/model/types";
-import { useExhibitImportPreview } from "@/features/exhibit-xlsx-upload/model/use-exhibit-import-preview";
+import { exhibitDraftSchema } from "@/entities/exhibit/model/types";
+import { keywordsQueryOptions } from "@/entities/keyword/api/keywords-query";
+import {
+    keepFailedImportRows,
+    useExhibitImportPreview,
+} from "@/features/exhibit-xlsx-upload/model/use-exhibit-import-preview";
 import { useImportExhibits } from "@/features/exhibit-xlsx-upload/model/use-import-exhibits";
 import { useDownloadImportTemplate } from "@/features/exhibit-xlsx-upload/model/use-download-import-template";
 import { CsvDropZone } from "@/features/exhibit-xlsx-upload/ui/xlsx-drop-zone";
 import { CsvPreviewTable } from "@/features/exhibit-xlsx-upload/ui/xlsx-preview-table";
+import { EmptyColumnChips } from "@/features/exhibit-xlsx-upload/ui/empty-column-chips";
+import { ExcludedKeywordList } from "@/features/exhibit-xlsx-upload/ui/excluded-keyword-list";
+import { ImportErrorList } from "@/features/exhibit-xlsx-upload/ui/import-error-list";
+import { ImportResultDialog } from "@/features/exhibit-xlsx-upload/ui/import-result-dialog";
 import { useForm } from "react-hook-form";
 import type { ImportDraftForm } from "@/features/exhibit-xlsx-upload/model/import-draft-form";
 import { toRejectedRows } from "@/features/exhibit-xlsx-upload/lib/to-rejected-rows";
+import {
+    separateUnknownKeywords,
+    type ExcludedKeyword,
+} from "@/features/exhibit-xlsx-upload/lib/separate-unknown-keywords";
 
 export function CsvUploadSection() {
     const t = useTranslations("exhibitImport");
     const router = useRouter();
+    const queryClient = useQueryClient();
     const [file, setFile] = useState<File | null>(null);
     const [clearOpen, setClearOpen] = useState(false);
+    const [resultOpen, setResultOpen] = useState(false);
+    const [submittedExcluded, setSubmittedExcluded] = useState<ExcludedKeyword[]>([]);
     const preview = useExhibitImportPreview(file);
-    const submit = useImportExhibits();
+    const keywords = useQuery(keywordsQueryOptions);
+    const submit = useImportExhibits({ skipInvalid: true });
     const templateDownload = useDownloadImportTemplate();
 
     const previewData = preview.data;
-    const previewErrors = previewData?.errors ?? [];
+    const keywordList = keywords.data;
+    const separated = useMemo(
+        () => (previewData && keywordList ? separateUnknownKeywords(previewData, keywordList) : undefined),
+        [previewData, keywordList],
+    );
+    const currentExcluded = separated?.excluded ?? [];
+    const excluded = currentExcluded.length > 0 ? currentExcluded : submittedExcluded;
     const submitErrors = toRejectedRows(submit.error);
-    const { register, setValue, handleSubmit: submitForm } = useForm<ImportDraftForm>({
-        values: previewData ? { rows: previewData.rows } : undefined,
+    const { control, register, setValue, handleSubmit: submitForm } = useForm<ImportDraftForm>({
+        values: separated ? { rows: separated.rows } : undefined,
     });
-    const tableErrors = submit.isError ? submitErrors : previewErrors;
-    const canSubmit = (previewData?.rows.length ?? 0) > 0 && !submit.isPending;
+    const tableErrors = submit.isError ? submitErrors : (separated?.errors ?? []);
+    const canSubmit = (separated?.rows.length ?? 0) > 0 && !submit.isPending;
+    const isPreviewLoading = preview.isLoading || (Boolean(previewData) && keywords.isPending);
 
-    const previewFailure = preview.isError ? (getApiErrorMessage(preview.error) ?? t("previewFailed")) : null;
+    const previewError = preview.error ?? (previewData ? keywords.error : null);
+    const previewFailure = previewError ? (getApiErrorMessage(previewError) ?? t("previewFailed")) : null;
     const submitFailure =
         submit.isError && submitErrors.length === 0 ? (getApiErrorMessage(submit.error) ?? t("submitFailed")) : null;
     const templateFailure = templateDownload.isError ? t("templateFailed") : null;
 
     const handleFileSelect = (next: File | null) => {
         setFile(next);
+        setSubmittedExcluded([]);
         submit.reset();
     };
 
@@ -53,10 +79,21 @@ export function CsvUploadSection() {
     };
 
     const handleSubmit = submitForm(({ rows }) => {
-        if (!canSubmit) return;
+        if (!canSubmit || !file) return;
         const drafts = rows.map((row) => exhibitDraftSchema.parse(row));
-        submit.mutate(drafts, { onSuccess: () => router.push("/admin/exhibits") });
+        setSubmittedExcluded(excluded);
+        submit.mutate(drafts, {
+            onSuccess: (result) => {
+                setResultOpen(true);
+                if (result.errors.length > 0) keepFailedImportRows(queryClient, file, rows, result.errors);
+            },
+        });
     });
+
+    const handleResultOpenChange = (open: boolean) => {
+        setResultOpen(open);
+        if (!open && submit.data?.errors.length === 0) router.push("/admin/exhibits");
+    };
 
     const handleTemplateDownload = () => {
         templateDownload.mutate(undefined, { onSuccess: (blob) => saveBlob(blob, t("templateFileName")) });
@@ -67,7 +104,7 @@ export function CsvUploadSection() {
             <div className="flex items-center justify-between">
                 <Link
                     href="/admin/exhibits"
-                    className="flex items-center gap-2 text-headline-04 font-bold text-text-primary hover:opacity-80"
+                    className="flex items-center gap-2 text-headline font-bold text-text-primary hover:opacity-80"
                 >
                     <ChevronLeft className="h-6 w-6" />
                     {t("title")}
@@ -101,27 +138,48 @@ export function CsvUploadSection() {
                 </div>
             </div>
 
-            <CsvDropZone file={file} onFileSelect={handleFileSelect} />
+            <section className="flex flex-col gap-6 rounded-2xl border border-gray-50 bg-gray-0 p-8">
+                <CsvDropZone file={file} onFileSelect={handleFileSelect} />
 
-            {templateFailure && <p className="text-body-02-regular text-red-500">{templateFailure}</p>}
-            {preview.isLoading && <ListSkeleton />}
-            {previewFailure && <p className="text-body-02-regular text-red-500">{previewFailure}</p>}
-            {submitFailure && <p className="text-body-02-regular text-red-500">{submitFailure}</p>}
+                {templateFailure && <p className="text-body-02-regular text-red-500">{templateFailure}</p>}
+                {isPreviewLoading && <ListSkeleton />}
+                {previewFailure && <p className="text-body-02-regular text-red-500">{previewFailure}</p>}
+                {submitFailure && <p className="text-body-02-regular text-red-500">{submitFailure}</p>}
 
-            <ImportErrorList errors={tableErrors} />
+                <ImportErrorList errors={tableErrors} />
+                <ExcludedKeywordList excluded={excluded} />
 
-            {previewData && (
-                <div className="flex flex-col gap-3">
-                    <p className="text-body-02-regular text-text-primary">
-                        {t("parsedCount", { count: previewData.totalCount })}
-                    </p>
-                    {previewData.duplicateRows.length > 0 && (
-                        <p className="text-body-02-regular text-text-secondary">
-                            {t("duplicateNotice", { count: previewData.duplicateRows.length })}
+                {previewData && separated && keywordList && (
+                    <div className="flex flex-col gap-3">
+                        <p className="text-body-02-regular text-text-primary">
+                            {t("parsedCount", { count: previewData.totalCount })}
                         </p>
-                    )}
-                    <CsvPreviewTable rows={previewData.rows} errors={tableErrors} register={register} setValue={setValue} />
-                </div>
+                        {previewData.duplicateRows.length > 0 && (
+                            <p className="text-body-02-regular text-text-secondary">
+                                {t("duplicateNotice", { count: previewData.duplicateRows.length })}
+                            </p>
+                        )}
+                        <EmptyColumnChips control={control} />
+                        <CsvPreviewTable
+                            key={preview.dataUpdatedAt}
+                            rows={separated.rows}
+                            errors={tableErrors}
+                            keywords={keywordList}
+                            control={control}
+                            register={register}
+                            setValue={setValue}
+                        />
+                    </div>
+                )}
+            </section>
+
+            {submit.isSuccess && (
+                <ImportResultDialog
+                    result={submit.data}
+                    excluded={excluded}
+                    open={resultOpen}
+                    onOpenChange={handleResultOpenChange}
+                />
             )}
 
             <ConfirmDialog
@@ -134,25 +192,6 @@ export function CsvUploadSection() {
                 onConfirm={handleClearAll}
                 onCancel={() => setClearOpen(false)}
             />
-        </div>
-    );
-}
-
-export function ImportErrorList({ errors }: { errors: ExhibitImportError[] }) {
-    const t = useTranslations("exhibitImport");
-    if (errors.length === 0) return null;
-
-    return (
-        <div className="flex flex-col gap-1 rounded-md border border-red-200 bg-red-50 px-4 py-3">
-            <p className="text-body-02-regular font-bold text-red-500">{t("errorTitle", { count: errors.length })}</p>
-            <ul className="flex flex-col gap-1 text-body-03-regular text-red-500">
-                {errors.map((error, index) => (
-                    <li key={`${error.row}-${error.field ?? ""}-${index}`}>
-                        {t("errorRow", { row: error.row })} {error.field ? `[${error.field}] ` : ""}
-                        {error.message}
-                    </li>
-                ))}
-            </ul>
         </div>
     );
 }

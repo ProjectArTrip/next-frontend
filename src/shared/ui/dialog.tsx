@@ -21,15 +21,14 @@ export function DialogContent({
     return (
         <DialogPrimitive.Portal>
             <DialogPrimitive.Overlay 
-            className="fixed inset-0 z-50 bg-black/40 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
+            className="fixed inset-0 z-50 bg-black/50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
             />
             <DialogPrimitive.Content
             className={cn(
-                "fixed left-1/2 top-1/2 z-50 grid w-full max-w-md -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl border border-gray-50 bg-gray-0 p-6 shadow-lg",
+                "fixed left-1/2 top-1/2 z-50 grid w-full max-w-md -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl border border-gray-50 bg-gray-0 p-6 shadow-xl",
                 className,
             )}
             onEscapeKeyDown={(event) => {
-                // 창 안의 달력이 열려 있으면 Escape는 달력만 닫는다
                 const popover = document.querySelector<HTMLElement>(":popover-open");
                 if (!popover) return;
                 event.preventDefault();
@@ -67,7 +66,7 @@ export function DialogTitle({
 }: ComponentProps<typeof DialogPrimitive.Title>) {
     return (
         <DialogPrimitive.Title
-        className={cn("text-headline-04 font-bold text-text-primary", className)}
+        className={cn("text-title-01-bold font-bold text-text-primary", className)}
         {...props}
         />
     )

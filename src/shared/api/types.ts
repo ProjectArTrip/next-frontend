@@ -17,7 +17,6 @@ export interface SortQuery<TField extends string> {
     direction: SortDirection;
 }
 
-// 백엔드 페이지 응답(items, page, size, totalPages, totalElements, first, last)을 항목 스키마로 감싼다
 export const pageSchema = <T>(item: z.ZodType<T>): z.ZodType<Page<T>> =>
     z.object({
         items: z.array(item),

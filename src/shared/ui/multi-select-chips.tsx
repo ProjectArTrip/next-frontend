@@ -48,7 +48,7 @@ export function MultiSelectChips({
                 <button
                     type="button"
                     onClick={() => setOpen((prev) => !prev)}
-                    className="flex w-full items-center justify-between rounded-md border border-gray-200 bg-white px-3 py-2 text-body-02-regular hover:bg-gray-50"
+                    className="flex w-full items-center justify-between field-surface px-3 py-2 text-body-02-regular hover:bg-gray-50"
                 >
                     <span className="text-text-secondary">{placeholder ?? t("selectPlaceholder")}</span>
                     <ChevronDown
@@ -56,13 +56,13 @@ export function MultiSelectChips({
                     />
                 </button>
                 {open && available.length > 0 && (
-                    <ul className="absolute left-0 top-full z-10 mt-1 max-h-60 w-full overflow-auto rounded-md border border-gray-200 bg-white shadow-md">
+                    <ul className="absolute left-0 top-full z-10 mt-1 max-h-60 w-full overflow-auto menu-surface p-1">
                         {available.map((option) => (
                             <li key={option}>
                                 <button
                                     type="button"
                                     onClick={() => add(option)}
-                                    className="w-full px-3 py-2 text-left text-body-02-regular text-text-primary hover:bg-gray-50"
+                                    className="w-full rounded-md px-3 py-2 text-left text-body-02-regular text-text-primary hover:bg-gray-50"
                                 >
                                     {option}
                                 </button>
@@ -71,7 +71,7 @@ export function MultiSelectChips({
                     </ul>
                 )}
                 {open && available.length === 0 && (
-                    <div className="absolute left-0 top-full z-10 mt-1 w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-body-03-regular text-text-secondary shadow-md">
+                    <div className="absolute left-0 top-full z-10 mt-1 w-full menu-surface px-3 py-2 text-body-03-regular text-text-secondary">
                         {t("allSelected")}
                     </div>
                 )}

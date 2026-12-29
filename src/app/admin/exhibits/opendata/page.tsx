@@ -10,9 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function AdminExhibitsOpenDataPage() {
     return (
         <div className="p-10">
-            <section className="rounded-2xl border border-gray-50 bg-gray-0 p-8">
-                <OpenDataImportSection />
-            </section>
+            <OpenDataImportSection />
         </div>
     );
 }

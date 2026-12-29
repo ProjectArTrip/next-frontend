@@ -22,9 +22,7 @@ export default async function AdminExhibitDetailPage({ params }: PageProps) {
 
     return (
         <div className="p-10">
-            <section className="rounded-2xl border border-gray-50 bg-gray-0 p-8">
-                <ExhibitDetailSection exhibitId={exhibitId} />
-            </section>
+            <ExhibitDetailSection exhibitId={exhibitId} />
         </div>
     );
 }

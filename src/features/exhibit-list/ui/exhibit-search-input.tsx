@@ -28,7 +28,7 @@ export function ExhibitSearchInput({ value, onChange, onSubmit }: ExhibitSearchI
                     value={value}
                     onChange={(event) => onChange(event.target.value)}
                     placeholder={tCommon("searchPlaceholder")}
-                    className="w-full rounded-md border border-gray-200 bg-white py-2.5 pl-10 pr-3 text-body-02-regular outline-none focus:border-primary-300"
+                    className="w-full field-surface py-2.5 pl-10 pr-3 text-body-02-regular"
                 />
             </div>
             <p className="text-body-03-regular text-text-secondary">

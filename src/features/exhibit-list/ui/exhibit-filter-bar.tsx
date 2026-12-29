@@ -2,7 +2,7 @@
 
 import { ExhibitListFilters, useExhibitListQuery } from "@/features/exhibit-list/model/use-exhibit-list-query";
 import { EXHIBIT_STATUSES } from "@/entities/exhibit/model/types";
-import { domesticRegionsQueryOptions, overseasCountriesQueryOptions } from "@/entities/exhibit/api/location-query";
+import { domesticRegionsQueryOptions } from "@/entities/exhibit/api/location-query";
 import { DateRangePicker } from "@/shared/ui/date-range-picker";
 import { ActiveFilterChips } from "@/features/exhibit-list/ui/active-filter-chips";
 import { ExhibitSearchInput } from "@/features/exhibit-list/ui/exhibit-search-input";
@@ -19,7 +19,6 @@ export function ExhibitFilterBar() {
     const { filters, applyFilters, resetFilters } = useExhibitListQuery();
     const statusOptions = EXHIBIT_STATUSES.map((value) => ({ value, label: t(`status.${value}`) }));
     const toOptions = (names: string[]) => names.map((name) => ({ value: name, label: name }));
-    const { data: countryOptions = [] } = useQuery({ ...overseasCountriesQueryOptions, select: toOptions });
     const { data: regionOptions = [] } = useQuery({ ...domesticRegionsQueryOptions, select: toOptions });
     const [keyword, setKeyword] = useState(filters.keyword ?? "");
 
@@ -61,12 +60,6 @@ export function ExhibitFilterBar() {
                     options={statusOptions}
                     value={filters.status}
                     onChange={(value) => applyFilters({ ...filters, status: value })}
-                />
-                <FilterDropdown
-                    placeholder={t("country")}
-                    options={[{ value: undefined, label: t("country") }, ...countryOptions]}
-                    value={filters.country}
-                    onChange={(value) => applyFilters({ ...filters, country: value })}
                 />
                 <FilterDropdown
                     placeholder={t("region")}
