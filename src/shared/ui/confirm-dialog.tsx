@@ -51,7 +51,7 @@ export function ConfirmDialog({
                 className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl"
                 onClick={(event) => event.stopPropagation()}
             >
-                <h2 className="text-headline-04 font-bold text-text-primary">
+                <h2 className="text-title-01-bold font-bold text-text-primary">
                     {title}
                 </h2>
                 {description && (

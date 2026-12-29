@@ -10,7 +10,7 @@ import { isFormValid, type ExhibitFormState } from "@/entities/exhibit/model/exh
 import { EXHIBIT_STATUSES } from "@/entities/exhibit/model/types";
 import type { CreateExhibitPayload } from "@/entities/exhibit/api/create-exhibit";
 import { useCreateExhibit } from "@/features/exhibit-create/model/use-create-exhibit";
-import { domesticRegionsQueryOptions, overseasCountriesQueryOptions } from "@/entities/exhibit/api/location-query";
+import { domesticRegionsQueryOptions } from "@/entities/exhibit/api/location-query";
 import { FormField } from "@/shared/ui/form-field";
 import { FilterDropdown } from "@/shared/ui/filter-dropdown";
 import { MultiSelectChips } from "@/shared/ui/multi-select-chips";
@@ -19,11 +19,8 @@ import { getApiErrorMessage } from "@/shared/api/error-message";
 
 const DEFAULT_URL = "https://...xn--2o2b/";
 
-// 화면 문구가 아니라 서버에 저장되는 국가 이름이라 번역하지 않는다
-const DOMESTIC_COUNTRY = "한국";
-
 const INPUT_CLASS =
-    "rounded-md border border-gray-200 px-3 py-2 text-body-02-regular outline-none focus:border-primary-300";
+    "field-surface px-3 py-2 text-body-02-regular";
 
 const INITIAL_FORM: ExhibitFormState = {
     title: "",
@@ -34,14 +31,13 @@ const INITIAL_FORM: ExhibitFormState = {
     endDate: "",
     status: "UPCOMING",
     exhibitHallName: "",
-    country: "",
     region: "",
+    city: "",
     address: "",
     openingHours: "",
     phone: "",
     latitude: "",
     longitude: "",
-    isDomestic: false,
     genres: [],
     styles: [],
 };
@@ -61,14 +57,13 @@ function toCreatePayload(form: ExhibitFormState): CreateExhibitPayload {
         endDate: isValidIsoDate(form.endDate) ? rawEnd : null,
         status: form.status,
         exhibitHallName: form.exhibitHallName.trim(),
-        country: form.country.trim(),
         region: form.region,
+        city: form.city.trim(),
         address: form.address,
         openingHours: form.openingHours,
         phone: form.phone,
         latitude: Number(form.latitude.trim()),
         longitude: Number(form.longitude.trim()),
-        isDomestic: form.isDomestic,
         genres: form.genres,
         styles: form.styles,
     };
@@ -104,7 +99,7 @@ export function ExhibitCreateForm() {
         const saved = sessionStorage.getItem(DRAFT_KEY);
         if (!saved) return INITIAL_FORM;
         try {
-            return JSON.parse(saved) as ExhibitFormState;
+            return { ...INITIAL_FORM, ...(JSON.parse(saved) as Partial<ExhibitFormState>) };
         } catch {
             return INITIAL_FORM;
         }
@@ -115,7 +110,6 @@ export function ExhibitCreateForm() {
     const reportId = searchParams.get("reportId");
 
 
-    const { data: countries = [] } = useQuery(overseasCountriesQueryOptions);
     const { data: regions = [] } = useQuery(domesticRegionsQueryOptions);
 
     const { data: genreNames = [] } = useQuery({
@@ -128,10 +122,6 @@ export function ExhibitCreateForm() {
     });
 
     const statusOptions = EXHIBIT_STATUSES.map((value) => ({ value, label: t(`status.${value}`) }));
-    const countryOptions = [
-        { value: undefined, label: t("form.countryPlaceholder") },
-        ...countries.map((c) => ({ value: c, label: c })),
-    ];
     const regionOptions = [
         { value: undefined, label: t("form.regionPlaceholder") },
         ...regions.map((r) => ({ value: r, label: r })),
@@ -232,61 +222,20 @@ export function ExhibitCreateForm() {
                         className={INPUT_CLASS} />
                 </FormField>
 
-                <label className="flex items-center gap-2 text-body-02-regular text-text-primary">
-                    <input
-                        type="checkbox"
-                        checked={form.isDomestic}
-                        onChange={(e) => {
-                            const domestic = e.target.checked;
-                            setForm((prev) => ({
-                                ...prev,
-                                isDomestic: domestic,
-                                country: domestic ? DOMESTIC_COUNTRY : "",
-                                region: domestic ? prev.region : "",
-                            }));
-                        }}
-                        className="h-4 w-4"
-                    />
-                    <span>{t("form.isDomestic")}</span>
-                </label>
-
                 <div className="grid grid-cols-2 gap-4">
-                    <FormField label={t("fields.country")} required>
-                        {form.isDomestic ? (
-                            <input
-                                type="text"
-                                value={DOMESTIC_COUNTRY}
-                                disabled
-                                className={`${INPUT_CLASS} bg-gray-50 text-text-secondary`}
-                            />
-                        ) : (
-                            <FilterDropdown
-                                placeholder={t("form.countryPlaceholder")}
-                                options={countryOptions}
-                                value={form.country || undefined}
-                                onChange={(v) => setField("country", v ?? "")}
-                                className="w-full"
-                            />
-                        )}
-                    </FormField>
                     <FormField label={t("fields.region")}>
-                        {form.isDomestic ? (
-                            <FilterDropdown
-                                placeholder={t("form.regionPlaceholder")}
-                                options={regionOptions}
-                                value={form.region || undefined}
-                                onChange={(v) => setField("region", v ?? "")}
-                                className="w-full"
-                            />
-                        ) : (
-                            <input
-                                type="text"
-                                value={form.region}
-                                onChange={(e) => setField("region", e.target.value)}
-                                placeholder={t("form.regionInputPlaceholder")}
-                                className={INPUT_CLASS}
-                            />
-                        )}
+                        <FilterDropdown
+                            placeholder={t("form.regionPlaceholder")}
+                            options={regionOptions}
+                            value={form.region || undefined}
+                            onChange={(v) => setField("region", v ?? "")}
+                            className="w-full"
+                        />
+                    </FormField>
+                    <FormField label={t("fields.city")}>
+                        <input type="text" value={form.city}
+                            onChange={(e) => setField("city", e.target.value)}
+                            className={INPUT_CLASS} />
                     </FormField>
                 </div>
 

@@ -15,10 +15,11 @@ import { FilterDropdown } from "@/shared/ui/filter-dropdown";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { MultiSelectChips } from "@/shared/ui/multi-select-chips";
 import { keywordsQueryOptions } from "@/entities/keyword/api/keywords-query";
+import { domesticRegionsQueryOptions } from "@/entities/exhibit/api/location-query";
 import { useQuery } from "@tanstack/react-query";
 import { keywordNamesOf } from "@/entities/keyword/model/types";
 
-const INPUT_CLASS = "rounded-md border border-gray-200 px-3 py-2 text-body-02-regular outline-none focus:border-primary-300";
+const INPUT_CLASS = "field-surface px-3 py-2 text-body-02-regular";
 
 interface ExhibitEditFormProps {
     initial: ExhibitDetail;
@@ -39,6 +40,12 @@ export function ExhibitEditForm({ initial, returnUrl, isDeleting, onDelete }: Ex
     const valid = isFormValid(form);
     const isSubmitting = updateMutation.isPending;
     const statusOptions = EXHIBIT_STATUSES.map((value) => ({ value, label: t(`status.${value}`) }));
+    const { data: regions = [] } = useQuery(domesticRegionsQueryOptions);
+    const regionNames = [...new Set([...regions, initial.region])].filter(Boolean);
+    const regionOptions = [
+        { value: undefined, label: t("form.regionPlaceholder") },
+        ...regionNames.map((name) => ({ value: name, label: name })),
+    ];
 
     const handleDelete = () => {
         onDelete(() => {
@@ -126,14 +133,18 @@ export function ExhibitEditForm({ initial, returnUrl, isDeleting, onDelete }: Ex
                         className={INPUT_CLASS} />
                 </FormField>
                 <div className="grid grid-cols-2 gap-4">
-                    <FormField label={t("fields.country")} required>
-                        <input type="text" value={form.country}
-                            onChange={(e) => setField("country", e.target.value)}
-                            className={INPUT_CLASS} />
-                    </FormField>
                     <FormField label={t("fields.region")}>
-                        <input type="text" value={form.region}
-                            onChange={(e) => setField("region", e.target.value)}
+                        <FilterDropdown
+                            placeholder={t("form.regionPlaceholder")}
+                            options={regionOptions}
+                            value={form.region || undefined}
+                            onChange={(v) => setField("region", v ?? "")}
+                            className="w-full"
+                        />
+                    </FormField>
+                    <FormField label={t("fields.city")}>
+                        <input type="text" value={form.city}
+                            onChange={(e) => setField("city", e.target.value)}
                             className={INPUT_CLASS} />
                     </FormField>
                 </div>
@@ -154,12 +165,6 @@ export function ExhibitEditForm({ initial, returnUrl, isDeleting, onDelete }: Ex
                             className={INPUT_CLASS} />
                     </FormField>
                 </div>
-                <label className="flex items-center gap-2 text-body-02-regular text-text-primary">
-                    <input type="checkbox" checked={form.isDomestic}
-                        onChange={(e) => setField("isDomestic", e.target.checked)}
-                        className="h-4 w-4" />
-                    <span>{t("form.isDomestic")}</span>
-                </label>
             </section>
 
             <section className="flex flex-col gap-4">
@@ -287,7 +292,6 @@ function PosterPreview({ url }: { url: string }) {
         );
     }
 
-    // unoptimized: 포스터는 출처 도메인이 정해지지 않은 외부 URL이라 최적화 서버를 거치지 않고 원본을 그대로 쓴다
     return (
         <Image
             src={url}

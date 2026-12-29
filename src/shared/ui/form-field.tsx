@@ -7,7 +7,6 @@ interface FormFieldProps {
     label: string;
     required?: boolean;
     error?: string;
-    /** 입력 요소가 여럿이거나 다른 요소로 감싸여 있으면 켠다. 끄면 자식 하나에 id와 오류 연결을 넘긴다 */
     group?: boolean;
     children: ReactNode;
 }

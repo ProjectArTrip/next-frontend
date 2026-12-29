@@ -15,7 +15,6 @@ export interface ExhibitReportListItem {
 
 export type ExhibitReportListResponse = Page<ExhibitReportListItem>;
 
-// shortcut: 백엔드에 전시 제안 관리자 API가 아직 없어 기존 프론트 타입을 그대로 옮겼다. 백엔드 라우트가 생기면 응답과 대조한다
 const exhibitReportListItemSchema: z.ZodType<ExhibitReportListItem> = z.object({
     exhibitReportId: z.number(),
     title: z.string(),

@@ -44,7 +44,6 @@ const buildUrl = (path: string, query?: QueryParams): string => {
     const url = new URL(`${BASE_URL}/${path.replace(/^\/+/, "")}`);
     for (const [key, value] of Object.entries(query ?? {})) {
         if (value === undefined || value === null) continue;
-        // 배열은 status=A&status=B처럼 같은 키를 반복한다. FastAPI list 쿼리가 받는 형식이다
         const values = typeof value === "object" ? value : [value];
         for (const item of values) url.searchParams.append(key, String(item));
     }

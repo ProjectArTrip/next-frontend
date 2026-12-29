@@ -25,31 +25,33 @@ export function ExhibitEditSection({ exhibitId, returnUrl, isDeleting, onDelete 
         <div className="flex flex-col gap-6">
             <Link
                 href={returnUrl}
-                className="flex w-fit items-center gap-2 text-headline-04 font-bold text-text-primary hover:opacity-80"
+                className="flex w-fit items-center gap-2 text-headline font-bold text-text-primary hover:opacity-80"
             >
                 <ChevronLeft className="h-6 w-6" />
                 {t("editTitle")}
             </Link>
 
-            {isLoading && !data && <DetailSkeleton />}
+            <section className="flex flex-col gap-6 rounded-2xl border border-gray-50 bg-gray-0 p-8">
+                {isLoading && !data && <DetailSkeleton />}
 
-            {isError && !data && (
-                <p className="text-body-01-regular text-red-500">
-                    {tCommon("errorMessage", {
-                        message: error instanceof Error ? error.message : tCommon("unknownError"),
-                    })}
-                </p>
-            )}
+                {isError && !data && (
+                    <p className="text-body-01-regular text-red-500">
+                        {tCommon("errorMessage", {
+                            message: error instanceof Error ? error.message : tCommon("unknownError"),
+                        })}
+                    </p>
+                )}
 
-            {data && (
-                <ExhibitEditForm
-                    key={data.exhibitId}
-                    initial={data}
-                    returnUrl={returnUrl}
-                    isDeleting={isDeleting}
-                    onDelete={onDelete}
-                />
-            )}
+                {data && (
+                    <ExhibitEditForm
+                        key={data.exhibitId}
+                        initial={data}
+                        returnUrl={returnUrl}
+                        isDeleting={isDeleting}
+                        onDelete={onDelete}
+                    />
+                )}
+            </section>
         </div>
     );
 }

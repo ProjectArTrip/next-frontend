@@ -11,14 +11,13 @@ export interface CreateExhibitPayload {
     endDate: string | null;
     status: ExhibitStatus;
     exhibitHallName: string;
-    country: string;
     region: string;
+    city: string;
     address: string;
     openingHours: string;
     phone: string;
     latitude: number;
     longitude: number;
-    isDomestic: boolean;
     genres: string[];
     styles: string[];
     exhibitReportId?: number;

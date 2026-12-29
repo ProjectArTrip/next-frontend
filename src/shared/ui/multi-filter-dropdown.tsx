@@ -51,7 +51,7 @@ export function MultiFilterDropdown<T extends string>({
             <button
                 type="button"
                 onClick={() => setOpen((prev) => !prev)}
-                className="flex w-40 items-center justify-between rounded-md border border-gray-200 bg-white px-3 py-2 text-body-02-regular hover:bg-gray-50"
+                className="flex w-40 items-center justify-between field-surface px-3 py-2 text-body-02-regular hover:bg-gray-50"
             >
                 <span className={hasSelection ? "text-text-primary font-medium" : "text-text-secondary"}>
                     {buttonLabel}
@@ -61,7 +61,7 @@ export function MultiFilterDropdown<T extends string>({
                 />
             </button>
             {open && (
-                <ul className="absolute left-0 top-full z-10 mt-1 max-h-60 w-full overflow-auto rounded-md border border-gray-200 bg-white shadow-md">
+                <ul className="absolute left-0 top-full z-10 mt-1 max-h-60 w-full overflow-auto menu-surface p-1">
                     {options.map((option) => {
                         const isSelected = value.includes(option.value);
                         return (
@@ -69,7 +69,7 @@ export function MultiFilterDropdown<T extends string>({
                                 <button
                                     type="button"
                                     onClick={() => toggle(option.value)}
-                                    className={`flex w-full items-center justify-between px-3 py-2 text-left text-body-02-regular hover:bg-gray-50 ${isSelected ? "text-text-primary font-medium" : "text-text-secondary"}`}
+                                    className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-body-02-regular hover:bg-gray-50 ${isSelected ? "text-text-primary font-medium" : "text-text-secondary"}`}
                                 >
                                     <span>{option.label}</span>
                                     {isSelected && <Check className="h-4 w-4" />}

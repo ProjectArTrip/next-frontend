@@ -72,7 +72,7 @@ export function NoticeFormModal({ open, notice, onOpenChange }: NoticeFormModalP
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
                             placeholder={t("titlePlaceholder")}
-                            className="w-full rounded-md border border-gray-200 px-3 py-2 text-body-01-regular outline-none focus:border-primary-300"
+                            className="w-full field-surface px-3 py-2 text-body-01-regular"
                         />
                     </div>
                     <div className="flex flex-col gap-1.5">
@@ -82,7 +82,7 @@ export function NoticeFormModal({ open, notice, onOpenChange }: NoticeFormModalP
                             onChange={(e) => setContent(e.target.value)}
                             placeholder={t("contentPlaceholder")}
                             rows={12}
-                            className="w-full resize-none rounded-md border border-gray-200 px-3 py-2 text-body-01-regular outline-none focus:border-primary-300"
+                            className="w-full resize-none field-surface px-3 py-2 text-body-01-regular"
                         />
                     </div>
                 </div>

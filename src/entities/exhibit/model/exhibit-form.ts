@@ -9,14 +9,13 @@ export interface ExhibitFormState {
     endDate: string;
     status: ExhibitStatus;
     exhibitHallName: string;
-    country: string;
     region: string;
+    city: string;
     address: string;
     openingHours: string;
     phone: string;
     latitude: string;
     longitude: string;
-    isDomestic: boolean;
     genres: string[];
     styles: string[];
 }
@@ -25,7 +24,6 @@ const REQUIRED_FIELDS: (keyof ExhibitFormState)[] = [
     "title",
     "status",
     "exhibitHallName",
-    "country",
 ];
 
 export function isFormValid(form: ExhibitFormState): boolean {

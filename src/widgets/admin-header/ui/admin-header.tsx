@@ -28,7 +28,7 @@ export function AdminHeader() {
     }, [open]);
 
     return (
-        <header className="sticky top-0 z-20 flex h-[72px] items-center justify-end border-b border-gray-50 bg-gray-0 px-8">
+        <header className="sticky top-0 z-20 flex h-18 items-center justify-end border-b border-gray-50 bg-gray-0 px-8">
             <div ref={rootRef} className="relative">
                 <button
                     type="button"

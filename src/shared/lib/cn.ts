@@ -1,7 +1,6 @@
 import {clsx, type ClassValue} from "clsx";
 import {extendTailwindMerge} from "tailwind-merge";
 
-// globals.css 의 --text-* 이름과 같아야 한다. 빠지면 twMerge 가 글자 색 클래스를 지운다
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {

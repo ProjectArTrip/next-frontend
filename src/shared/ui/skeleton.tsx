@@ -17,7 +17,6 @@ interface ListSkeletonProps {
     className?: string;
 }
 
-/** 표나 목록이 들어올 자리 */
 export function ListSkeleton({ rows = 5, className }: ListSkeletonProps) {
     return (
         <LoadingStatus className={cn("flex flex-col gap-3", className)}>
@@ -28,7 +27,6 @@ export function ListSkeleton({ rows = 5, className }: ListSkeletonProps) {
     );
 }
 
-/** 라벨과 값, 라벨과 입력칸이 짝지어 들어올 자리 (상세, 수정 폼, 모달) */
 export function DetailSkeleton() {
     return (
         <LoadingStatus className="flex flex-col gap-6">
@@ -46,7 +44,6 @@ function LoadingStatus({ className, children }: { className: string; children: R
     const t = useTranslations("common");
     const [announced, setAnnounced] = useState(false);
 
-    // role="status" 요소가 문구보다 먼저 있어야 스크린 리더가 변화를 알린다 (WCAG ARIA22)
     useEffect(() => {
         const timer = setTimeout(() => setAnnounced(true));
         return () => clearTimeout(timer);

@@ -37,19 +37,19 @@ export function PageSizeSelector({
             <button
                 type="button"
                 onClick={() => setOpen((prev) => !prev)}
-                className="flex items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 text-body-02-regular hover:bg-gray-50"
+                className="flex items-center gap-2 field-surface px-3 py-2 text-body-02-regular hover:bg-gray-50"
             >
                 <span>{labelOf(value)}</span>
                 <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} />
             </button>
             {open && (
-                <ul className="absolute right-0 z-10 mt-1 min-w-full rounded-md border border-gray-200 bg-white shadow-lg">
+                <ul className="absolute right-0 z-10 mt-1 min-w-full menu-surface p-1">
                     {options.map((size) => (
                         <li key={size}>
                             <button
                                 type="button"
                                 onClick={() => { onChange(size); setOpen(false); }}
-                                className={`block w-full whitespace-nowrap px-3 py-2 text-left text-body-02-regular hover:bg-gray-50 ${size === value ? "bg-gray-50 font-medium" : ""}`}
+                                className={`block w-full whitespace-nowrap rounded-md px-3 py-2 text-left text-body-02-regular hover:bg-gray-50 ${size === value ? "bg-gray-50 font-medium" : ""}`}
                             >
                                 {labelOf(size)}
                             </button>

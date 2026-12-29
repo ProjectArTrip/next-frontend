@@ -12,8 +12,8 @@ const exhibitListItemSchema: z.ZodType<ExhibitListItem> = z.object({
     exhibitId: z.number(),
     title: textOrEmpty,
     exhibitPeriod: z.string(),
-    country: z.string(),
     region: z.string(),
+    city: z.string().nullable(),
     genres: z.array(z.string()),
     status: exhibitStatusSchema,
     hallName: z.string(),
@@ -43,8 +43,8 @@ export interface ExhibitListItem {
     exhibitId: number;
     title: string;
     exhibitPeriod: string;
-    country: string;
     region: string;
+    city: string | null;
     genres: string[];
     status: ExhibitStatus;
     hallName: string;
@@ -62,8 +62,8 @@ export const exhibitDraftSchema = z.object({
     startDate: draftValueSchema,
     endDate: draftValueSchema,
     exhibitHallName: draftValueSchema,
-    country: draftValueSchema,
     region: draftValueSchema,
+    city: draftValueSchema,
     address: draftValueSchema,
     openingHours: draftValueSchema,
     phone: draftValueSchema,
@@ -123,14 +123,13 @@ export interface ExhibitDetail {
     status: ExhibitStatus;
     exhibitHallId: number;
     exhibitHallName: string;
-    country: string;
     region: string;
+    city: string;
     address: string;
     openingHours: string;
     phone: string;
     latitude: number;
     longitude: number;
-    isDomestic: boolean;
     genres: string[];
     styles: string[];
 }
@@ -149,14 +148,13 @@ export const exhibitDetailSchema: z.ZodType<ExhibitDetail> = z.object({
     status: exhibitStatusSchema,
     exhibitHallId: z.number(),
     exhibitHallName: z.string(),
-    country: z.string(),
     region: z.string(),
+    city: textOrEmpty,
     address: textOrEmpty,
     openingHours: textOrEmpty,
     phone: textOrEmpty,
     latitude: z.number(),
     longitude: z.number(),
-    isDomestic: z.boolean(),
     genres: z.array(z.string()),
     styles: z.array(z.string()),
 });

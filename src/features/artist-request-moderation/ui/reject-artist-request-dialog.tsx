@@ -48,7 +48,7 @@ export function RejectArtistRequestDialog({ requestId, open, onOpenChange }: Rej
                     onChange={(e) => setReason(e.target.value)}
                     placeholder={t("placeholder")}
                     rows={4}
-                    className="w-full rounded-md border border-gray-200 px-3 py-2 text-body-02-regular outline-none focus:border-primary-300"
+                    className="w-full field-surface px-3 py-2 text-body-02-regular"
                 />
                 {errorMessage && <p className="text-body-03-regular text-red-500">{errorMessage}</p>}
 

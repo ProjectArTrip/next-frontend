@@ -43,38 +43,44 @@ function ModalBody({ exhibitId, onClose }: { exhibitId: number; onClose: () => v
             )}
             {data && (
                 <div className="flex flex-col gap-6">
-                    {data.posterUrl && <PosterImage url={data.posterUrl} title={data.title} />}
-
-                    <DetailSection title={t("sections.basic")}>
-                        <DetailRow label={t("fields.title")} value={data.title} />
-                        <DetailRow label={t("fields.description")} value={data.description} html />
-                        <DetailRow label={t("fields.status")} value={t(`status.${data.status}`)} />
-                    </DetailSection>
-
-                    <DetailSection title={t("sections.schedule")}>
-                        <div className="grid grid-cols-2 gap-3">
+                    <div className="flex gap-6">
+                        {data.posterUrl && (
+                            <div className="shrink-0">
+                                <PosterImage url={data.posterUrl} title={data.title} />
+                            </div>
+                        )}
+                        <dl className="grid flex-1 grid-cols-2 content-start gap-3">
+                            <DetailRow label={t("fields.status")} value={t(`status.${data.status}`)} />
+                            <DetailRow label={t("fields.hallName")} value={data.exhibitHallName} />
                             <DetailRow label={t("fields.startDate")} value={data.startDate} />
                             <DetailRow label={t("fields.endDate")} value={data.endDate} />
-                        </div>
+                            <DetailRow label={t("fields.region")} value={data.region} />
+                        </dl>
+                    </div>
+
+                    <DetailSection title={t("sections.basic")}>
+                        <dl className="flex flex-col gap-3">
+                            <DetailRow label={t("fields.title")} value={data.title} />
+                            <DetailRow label={t("fields.description")} value={data.description} html />
+                        </dl>
                     </DetailSection>
 
                     <DetailSection title={t("sections.location")}>
-                        <div className="grid grid-cols-2 gap-3">
-                            <DetailRow label={t("fields.hallName")} value={data.exhibitHallName} />
-                            <DetailRow label={t("fields.isDomestic")} value={data.isDomestic ? t("detail.domestic") : t("detail.overseas")} />
-                            <DetailRow label={t("fields.country")} value={data.country} />
-                            <DetailRow label={t("fields.region")} value={data.region} />
+                        <dl className="grid grid-cols-2 gap-3">
+                            <DetailRow label={t("fields.city")} value={data.city} />
                             <DetailRow label={t("fields.address")} value={data.address} />
                             <DetailRow label={t("fields.phone")} value={data.phone} />
-                        </div>
-                        <DetailRow label={t("fields.openingHours")} value={data.openingHours} multiline />
+                        </dl>
+                        <dl>
+                            <DetailRow label={t("fields.openingHours")} value={data.openingHours} multiline />
+                        </dl>
                     </DetailSection>
 
                     <DetailSection title={t("sections.category")}>
-                        <div className="grid grid-cols-2 gap-3">
+                        <dl className="grid grid-cols-2 gap-3">
                             <DetailRow label={t("fields.genres")} value={data.genres?.join(", ")} />
                             <DetailRow label={t("fields.styles")} value={data.styles?.join(", ")} />
-                        </div>
+                        </dl>
                     </DetailSection>
 
                     {data.ticketUrl?.startsWith("https://") && (
@@ -132,8 +138,8 @@ function DetailRow({
 }) {
     return (
         <div className="flex flex-col gap-0.5">
-            <dt className="text-body-02-bold text-text-primary">{label}</dt>
-            <dd className={`text-body-02-regular text-text-secondary ${multiline ? "whitespace-pre-line" : ""}`}>
+            <dt className="text-body-02-regular text-text-secondary">{label}</dt>
+            <dd className={`text-body-02-regular text-text-primary ${multiline ? "whitespace-pre-line" : ""}`}>
                 {html && value ? <HtmlContent html={value} /> : value || "-"}
             </dd>
         </div>

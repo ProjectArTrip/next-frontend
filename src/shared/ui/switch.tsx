@@ -5,7 +5,6 @@ type SwitchProps = Omit<ComponentProps<"input">, "type" | "role" | "className">;
 export function Switch(props: SwitchProps) {
     return (
         <span className="relative inline-flex h-6 w-11 shrink-0">
-            {/* 투명한 체크박스를 위에 덮어 클릭, 키보드, 폼 등록을 브라우저 기본 동작에 맡긴다 */}
             <input
                 type="checkbox"
                 role="switch"

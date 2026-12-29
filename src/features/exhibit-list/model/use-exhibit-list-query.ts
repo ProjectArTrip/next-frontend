@@ -14,7 +14,6 @@ const SORT_PARAM = "sort";
 const SIZE_PARAM = "size";
 const DIRECTION_PARAM = "direction";
 const STATUS_PARAM = "status";
-const COUNTRY_PARAM = "country";
 const REGION_PARAM = "region";
 const GENRE_PARAM = "genre";
 const START_DATE_PARAM = "startDate";
@@ -53,7 +52,6 @@ const parseNonEmptyArray = (raws: string[]): string[] => raws.filter((r) => r.le
 export interface ExhibitListFilters {
     keyword?: string;
     status: ExhibitStatus[];
-    country?: string;
     region?: string;
     genre: string[];
     startDate?: string;
@@ -75,7 +73,6 @@ export function useExhibitListQuery() {
     const filters = useMemo<ExhibitListFilters>(() => ({
         keyword: searchParams.get(KEYWORD_PARAM) ?? undefined,
         status: parseStatusArray(searchParams.getAll(STATUS_PARAM)),
-        country: searchParams.get(COUNTRY_PARAM) ?? undefined,
         region: searchParams.get(REGION_PARAM) ?? undefined,
         genre: parseNonEmptyArray(searchParams.getAll(GENRE_PARAM)),
         startDate: parseSingle(DateSchema, searchParams.get(START_DATE_PARAM)),
@@ -96,7 +93,6 @@ export function useExhibitListQuery() {
         if (next.sort !== DEFAULT_SORT) params.set(SORT_PARAM, next.sort);
         if (next.direction !== DEFAULT_DIRECTION) params.set(DIRECTION_PARAM, next.direction);
         next.status?.forEach((v) => params.append(STATUS_PARAM, v));
-        if (next.country) params.set(COUNTRY_PARAM, next.country);
         if (next.region) params.set(REGION_PARAM, next.region);
         next.genre?.forEach((v) => params.append(GENRE_PARAM, v));
         if (next.keyword) params.set(KEYWORD_PARAM, next.keyword);
@@ -121,7 +117,6 @@ export const hasActiveFilters = (filters: ExhibitListFilters): boolean => {
     return Boolean(
         filters.keyword ||
         filters.status.length > 0 ||
-        filters.country ||
         filters.region ||
         filters.genre.length > 0 ||
         filters.startDate ||
